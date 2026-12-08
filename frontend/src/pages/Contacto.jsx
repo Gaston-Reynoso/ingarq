@@ -1,180 +1,177 @@
-import React, {useState} from 'react';
-import './Contacto.css';
+import { useEffect, useRef, useState } from "react";
+import "./Contacto.css";
 
-
-// Definición de constantes para validación
+// Deben coincidir con backend/src/validators/contact.schema.ts
 const MIN_LENGTH = 10;
-const MAX_LENGTH = 500;
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Expresión regular simple
+const MAX_LENGTH = 1000;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const REQUEST_TIMEOUT_MS = 90_000; // el backend (Render Free) puede tardar ~1 min en despertar
+const SLOW_NOTICE_MS = 5_000;
 
+// En producción la URL sale de VITE_BACKEND_URL (se fija al compilar).
+// El valor localhost solo se usa en desarrollo.
+const API_URL = (
+  import.meta.env.VITE_BACKEND_URL ?? (import.meta.env.DEV ? "http://localhost:4000" : "")
+).replace(/\/+$/, "");
+
+const EMPTY_FORM = { name: "", email: "", message: "", website: "" };
 
 const Contacto = () => {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-    // *ADICIÓN 1: Campo honeypot (oculto)
-    phone: "" 
-  });
-
-  const [status, setStatus] = useState({
-    loading: false,
-    success: null,
-    error: null
-  });
-  
-  // Estado para errores de validación del formulario (cliente)
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [status, setStatus] = useState({ loading: false, slow: false, success: null, error: null });
   const [validationErrors, setValidationErrors] = useState({});
+  const slowTimer = useRef(null);
+
+  // Precalentamiento: despierta el backend mientras el visitante escribe.
+  useEffect(() => {
+    if (!API_URL) return;
+    fetch(`${API_URL}/health`).catch(() => {});
+    return () => clearTimeout(slowTimer.current);
+  }, []);
 
   const handleChange = (e) => {
-    // Limpia los errores de validación de ese campo al escribir
-    if (validationErrors[e.target.name]) {
-        setValidationErrors(prevErrors => {
-            const { [e.target.name]: _, ...rest } = prevErrors;
-            return rest;
-        });
+    const { name, value } = e.target;
+    if (validationErrors[name]) {
+      setValidationErrors((prev) => {
+        const { [name]: _omit, ...rest } = prev;
+        return rest;
+      });
     }
-
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value
-    });
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const API_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:4000'; 
-
-  // *ADICIÓN 2: Función de validación con Email y Nombre
   const validateForm = () => {
     const errors = {};
-    
-    // Validación de Nombre
-    if (!form.name.trim()) {
-        errors.name = "Tu nombre es obligatorio.";
-    }
-    
-    // Validación del Email
-    if (!form.email || !EMAIL_REGEX.test(form.email)) {
-        errors.email = "Por favor, ingresa un email válido.";
-    }
-    
-    // Validación del Mensaje (longitud)
-    if (form.message.length < MIN_LENGTH) {
+    const name = form.name.trim();
+    const message = form.message.trim();
+
+    if (name.length < 2) errors.name = "Ingresá tu nombre (al menos 2 caracteres).";
+    if (!EMAIL_REGEX.test(form.email.trim())) errors.email = "Ingresá un email válido.";
+    if (message.length < MIN_LENGTH) {
       errors.message = `El mensaje debe tener al menos ${MIN_LENGTH} caracteres.`;
-    } else if (form.message.length > MAX_LENGTH) {
-      errors.message = `El mensaje no puede exceder los ${MAX_LENGTH} caracteres.`;
+    } else if (message.length > MAX_LENGTH) {
+      errors.message = `El mensaje no puede superar los ${MAX_LENGTH} caracteres.`;
     }
 
     setValidationErrors(errors);
-    return Object.keys(errors).length === 0; // Devuelve true si no hay errores
+    return Object.keys(errors).length === 0;
   };
 
+  const finish = (next) => {
+    clearTimeout(slowTimer.current);
+    setStatus({ loading: false, slow: false, success: null, error: null, ...next });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // *ADICIÓN 3: Control Honeypot (Anti-Spam)
-    if (form.phone.length > 0) {
-      console.log("Posible bot detectado. Envío bloqueado.");
-      // Envía un mensaje de éxito falso para no alertar al bot
-      setStatus({ loading: false, success: "Gracias por tu mensaje.", error: null }); 
-      setForm({ name: "", email: "", message: "", phone: "" });
-      return; 
-    }
-    
-    // Ejecuta la validación antes de la petición
+
     if (!validateForm()) {
-        setStatus({ loading: false, success: null, error: "Por favor, corrige los errores del formulario." });
-        return; 
+      finish({ error: "Por favor, corregí los campos marcados." });
+      return;
     }
 
-    setStatus({ loading: true, success: null, error: null });
+    if (!API_URL) {
+      console.error("VITE_BACKEND_URL no está configurada en este build.");
+      finish({ error: "El formulario no está disponible en este momento. Escribinos por WhatsApp." });
+      return;
+    }
+
+    setStatus({ loading: true, slow: false, success: null, error: null });
+    slowTimer.current = setTimeout(
+      () => setStatus((prev) => ({ ...prev, slow: true })),
+      SLOW_NOTICE_MS,
+    );
 
     try {
       const res = await fetch(`${API_URL}/api/contact`, {
         method: "POST",
-        headers: { 
-          "Content-Type": "application/json" 
-        },
-        body: JSON.stringify(form)
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
 
-      const data = await res.json();
+      // Si el servidor responde algo que no es JSON (por ejemplo, una página
+      // de error del proxy), no mostramos "Unexpected token <" al visitante.
+      const data = await res.json().catch(() => null);
 
-      if (!data.ok) throw new Error(data.error || "Error en la petición");
+      if (res.ok && data?.ok) {
+        setForm(EMPTY_FORM);
+        finish({ success: "¡Mensaje enviado! Te vamos a responder a la brevedad." });
+        return;
+      }
 
-      setStatus({ loading: false, success: "Mensaje enviado con éxito 🎉", error: null });
-
-      // Limpia el formulario
-      setForm({ name: "", email: "", message: "", phone: "" });
-      
+      if (data?.fields) setValidationErrors(data.fields);
+      finish({ error: data?.error ?? "No pudimos enviar tu mensaje. Intentá de nuevo en unos minutos." });
     } catch (err) {
-      setStatus({ loading: false, success: null, error: err.message });
+      const timedOut = err?.name === "TimeoutError";
+      finish({
+        error: timedOut
+          ? "El servidor tardó demasiado en responder. Intentá de nuevo o escribinos por WhatsApp."
+          : "No pudimos conectar con el servidor. Revisá tu conexión e intentá de nuevo.",
+      });
     }
   };
+
+  const fieldProps = (name) => ({
+    id: `contact-${name}`,
+    name,
+    value: form[name],
+    onChange: handleChange,
+    "aria-invalid": validationErrors[name] ? "true" : undefined,
+    "aria-describedby": validationErrors[name] ? `contact-${name}-error` : undefined,
+  });
+
+  const fieldError = (name) =>
+    validationErrors[name] && (
+      <p id={`contact-${name}-error`} className="error-msg validation-error">
+        {validationErrors[name]}
+      </p>
+    );
 
   return (
     <section id="contacto" className="contact-section">
       <h2>Contacto</h2>
       <p className="contact-subtitle">¿Tenés un proyecto en mente? Escribinos 👇</p>
 
-      <form className="contact-form" onSubmit={handleSubmit}>
-        
-        <input 
-          type="text"
-          name="name"
-          placeholder="Tu nombre"
-          value={form.name}
-          onChange={handleChange}
-          required
-        />
-        {/* Muestra el error de nombre */}
-        {validationErrors.name && <p className="error-msg validation-error">{validationErrors.name}</p>}
+      <form className="contact-form" onSubmit={handleSubmit} noValidate>
+        <label htmlFor="contact-name" className="sr-only">Nombre</label>
+        <input type="text" placeholder="Tu nombre" autoComplete="name" required maxLength={100} {...fieldProps("name")} />
+        {fieldError("name")}
 
+        <label htmlFor="contact-email" className="sr-only">Email</label>
+        <input type="email" placeholder="Tu email" autoComplete="email" required maxLength={254} {...fieldProps("email")} />
+        {fieldError("email")}
 
-        <input 
-          type="email"
-          name="email"
-          placeholder="Tu email"
-          value={form.email}
-          onChange={handleChange}
-         required
-        />
-        {/* Muestra el error de email */}
-        {validationErrors.email && <p className="error-msg validation-error">{validationErrors.email}</p>}
-
-
+        <label htmlFor="contact-message" className="sr-only">Mensaje</label>
         <textarea
-          name="message"
-          placeholder={`Tu mensaje (min ${MIN_LENGTH}, max ${MAX_LENGTH})`}
-          value={form.message}
-          onChange={handleChange}
+          placeholder={`Contanos sobre tu proyecto (mín. ${MIN_LENGTH} caracteres)`}
           required
-          minLength={MIN_LENGTH}
           maxLength={MAX_LENGTH}
-        ></textarea>
-        {/* Muestra el error de mensaje */}
-        {validationErrors.message && <p className="error-msg validation-error">{validationErrors.message}</p>}
-
-        {/* *ADICIÓN 4: Campo Honeypot (Requiere CSS para ser invisible) */}
-        <input 
-          type="text"
-          name="phone"
-          id="phone-hp"
-          value={form.phone}
-          onChange={handleChange}
-          className="honeypot-field" 
-          tabIndex="-1" 
-          autoComplete="off" 
+          {...fieldProps("message")}
         />
+        <p className="char-count" aria-live="polite">
+          {form.message.length}/{MAX_LENGTH}
+        </p>
+        {fieldError("message")}
 
+        {/* Honeypot: invisible para personas; los bots suelen completarlo. */}
+        <div className="honeypot-field" aria-hidden="true">
+          <label htmlFor="contact-website">No completar</label>
+          <input type="text" tabIndex={-1} autoComplete="off" {...fieldProps("website")} />
+        </div>
 
-        <button type="submit" disabled={status.loading || Object.keys(validationErrors).length > 0}>
-          {status.loading ? "Enviando..." : "Enviar mensaje"}
+        <button type="submit" disabled={status.loading}>
+          {status.loading ? "Enviando…" : "Enviar mensaje"}
         </button>
 
-        {status.success && <p className="success-msg">{status.success}</p>}
-        {status.error && <p className="error-msg">{status.error}</p>}
+        <div aria-live="polite">
+          {status.loading && status.slow && (
+            <p className="info-msg">El servidor se está activando, puede demorar hasta un minuto…</p>
+          )}
+          {status.success && <p className="success-msg">{status.success}</p>}
+          {status.error && <p className="error-msg">{status.error}</p>}
+        </div>
       </form>
     </section>
   );
