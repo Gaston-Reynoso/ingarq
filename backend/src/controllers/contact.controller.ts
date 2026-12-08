@@ -1,97 +1,78 @@
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 import Contact from "../models/Contact";
-import { sendEmail } from "../utils/sendEmail";
-import { z } from "zod";
 import { env } from "../config/env";
+import { sendEmail } from "../utils/sendEmail";
+import { adminNotificationEmail, clientConfirmationEmail } from "../emails/templates";
+import { ContactSchema, firstErrorPerField } from "../validators/contact.schema";
 
-const ContactSchemaValidator = z.object({
-  email: z.email({ pattern: z.regexes.email }),
-  name: z.string().min(2).max(100),
-  message: z.string().min(10).max(300)
-});
+const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
+/**
+ * POST /api/contact
+ *
+ * 1. Valida (errores en español, por campo).
+ * 2. Descarta en silencio los envíos de bots (honeypot).
+ * 3. Guarda la consulta: es lo primero, para no perderla aunque falle el email.
+ * 4. Avisa al admin (lo crítico), con Reply-To al visitante.
+ * 5. Envía la confirmación al visitante (opcional: ENABLE_AUTOREPLY).
+ * Un fallo de email no hace fallar la respuesta: la consulta ya está guardada
+ * y el estado de cada email queda registrado en el documento.
+ */
 export const handleContact = async (req: Request, res: Response) => {
-  try {
-    const parsed = ContactSchemaValidator.parse(req.body);
+  const result = ContactSchema.safeParse(req.body ?? {});
 
-    // Guardar en Mongo
-    const saved = await Contact.create(parsed);
-
-    const clientEmailHTML = (name: string) => `
-    <div style="font-family: Arial, sans-serif; background:#f5f5f5; padding:30px;">
-    <div style="max-width:600px; margin:auto; background:#ffffff; padding:30px; border-radius:8px;">
-    
-    <img src="https://ingarq.com.ar/logo.png" alt="IngArq" style="max-width:160px; margin-bottom:20px;" />
-
-    <h2 style="color:#222;">Hola ${name},</h2>
-
-    <p>Gracias por contactarte con <strong>IngArq</strong>.</p>
-
-    <p>Ya recibimos tu mensaje y en breve un profesional de nuestro equipo se pondrá en contacto con vos.</p>
-
-    <hr style="margin:30px 0;" />
-
-    <p style="font-size:14px; color:#777;">
-      📍 Córdoba, Argentina<br/>
-      ✉️ contacto@ingarq.com.ar<br/>
-      🌐 www.ingarq.com.ar
-    </p>
-
-  </div>
-</div>
-`;
-
-const adminEmailHTML = (data: {
-  name: string;
-  email: string;
-  message: string;
-}) => `
-<div style="font-family: Arial, sans-serif; background:#f5f5f5; padding:30px;">
-  <div style="max-width:600px; margin:auto; background:#ffffff; padding:30px; border-radius:8px;">
-    
-    <h2 style="color:#b91c1c;">📬 Nuevo contacto desde la web</h2>
-
-    <p><strong>Nombre:</strong> ${data.name}</p>
-    <p><strong>Email:</strong> ${data.email}</p>
-    <p><strong>Mensaje:</strong></p>
-
-    <blockquote style="background:#f9f9f9; padding:15px; border-left:4px solid #b91c1c;">
-      ${data.message}
-    </blockquote>
-
-    <hr />
-
-    <p style="font-size:13px; color:#777;">
-      Fecha: ${new Date().toLocaleString()}
-    </p>
-
-  </div>
-</div>
-`;
-
-
-
-
-    // Email de confirmación al cliente
-   await sendEmail({
-      to: parsed.email,
-      subject: "Hemos recibido tu mensaje — IngArq",
-      html: clientEmailHTML(parsed.name),
+  if (!result.success) {
+    res.status(400).json({
+      ok: false,
+      error: "Revisá los datos del formulario.",
+      fields: firstErrorPerField(result.error),
     });
+    return;
+  }
 
-        // Email al admin
-   if (env.ADMIN_EMAIL) {
+  const { website, ...data } = result.data;
+
+  if (website) {
+    console.warn("[contact] Honeypot completado: envío descartado");
+    res.status(201).json({ ok: true });
+    return;
+  }
+
+  const contact = await Contact.create(data);
+
+  let adminNotified = false;
+  if (env.ADMIN_EMAIL) {
+    try {
       await sendEmail({
         to: env.ADMIN_EMAIL,
-        subject: "Nuevo contacto desde IngArq",
-        html: adminEmailHTML(parsed),
+        subject: "Nueva consulta desde la web — IngArq",
+        html: adminNotificationEmail(data),
+        replyTo: data.email,
       });
+      adminNotified = true;
+    } catch (error) {
+      console.error(`[contact] Falló el aviso al admin (consulta ${contact.id}): ${errorMessage(error)}`);
     }
-
-    res.json({ ok: true, saved });
-  } catch (error: any) {
-    console.error(error);
-    res.status(400).json({ ok: false, error: error?.message ?? "Error desconocido" });
-
   }
+
+  let autoreplySent = false;
+  if (env.ENABLE_AUTOREPLY) {
+    try {
+      await sendEmail({
+        to: data.email,
+        subject: "Recibimos tu mensaje — IngArq",
+        html: clientConfirmationEmail(data.name, env.REPLY_TO_EMAIL),
+        replyTo: env.REPLY_TO_EMAIL,
+      });
+      autoreplySent = true;
+    } catch (error) {
+      console.error(`[contact] Falló la confirmación (consulta ${contact.id}): ${errorMessage(error)}`);
+    }
+  }
+
+  await Contact.updateOne({ _id: contact._id }, { adminNotified, autoreplySent }).catch((error) =>
+    console.error(`[contact] No se pudo registrar el estado de los emails: ${errorMessage(error)}`),
+  );
+
+  res.status(201).json({ ok: true });
 };

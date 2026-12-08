@@ -14,10 +14,13 @@ export const generalLimiter = rateLimit({
 /**
  * Formulario de contacto: 5 envíos cada 15 minutos por IP.
  * Frena el abuso del formulario para enviar correos en nombre de IngArq.
+ * Solo cuentan los envíos aceptados (los que generan emails): un visitante
+ * que corrige errores de validación no consume su cupo.
  */
 export const contactLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
+  skipFailedRequests: true,
   standardHeaders: "draft-8",
   legacyHeaders: false,
   message: tooMany(
