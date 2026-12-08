@@ -1,73 +1,111 @@
-🏛️ Ingarq
-Plataforma web full stack para la gestión de proyectos de arquitectura. Permite administrar clientes y obras de manera centralizada, con una interfaz moderna e intuitiva.
+# IngArq — Sitio web
 
-✨ Características
-Gestión de clientes: registro y administración de clientes del estudio
-Seguimiento de obras: control del estado y avance de proyectos
-Interfaz de usuario moderna construida con React
-Backend REST API con Node.js y Express
-Persistencia con MongoDB
+Sitio institucional de **IngArq**, estudio de ingeniería y arquitectura de Córdoba, Argentina.
+Proyecto mantenido por **Kairós**, estudio de soluciones digitales.
 
-🔧 Autenticación de usuarios en desarrollo.
+- Sitio: <https://ingarq.com.ar> (hoy también disponible en <https://ingarq.pages.dev>)
+- API: <https://api.ingarq.com.ar> (hoy en <https://ingarq-w8tq.onrender.com>)
 
-🛠 Stack
-Capa	Tecnología
-Frontend	React + JavaScript + Vite
-Backend	Node.js + Express
-Base de datos	MongoDB + Mongoose
-Variables de entorno	dotenv
+## Qué hace
 
-⚙️ Instalación y uso
-1. Clonar el repositorio
-bash
-git clone https://github.com/Gaston-Reynoso/ingarq.git
-cd ingarq
-2. Configurar el backend
-bash
+Es una web informativa de cinco secciones (Inicio, Servicios, Nosotros, Contacto y 404)
+con un **formulario de contacto**. Cada consulta:
+
+1. se valida en el navegador y otra vez en el servidor;
+2. se guarda en MongoDB;
+3. genera un aviso por email al estudio (con *Reply-To* al visitante);
+4. envía una confirmación automática al visitante (opcional).
+
+También tiene un botón flotante de WhatsApp.
+
+## Arquitectura
+
+```
+Visitante ──► ingarq.com.ar        Cloudflare Pages (React SPA, CDN, sin arranque en frío)
+                 │ POST /api/contact
+                 ▼
+              api.ingarq.com.ar    Render Web Service (Node + Express + TypeScript)
+                 ├──► MongoDB Atlas (base IngArq, colección contacts)
+                 └──► Resend (emails desde ingarq.com.ar)
+DNS, HTTPS y redirecciones: Cloudflare · Dominio: NIC Argentina
+```
+
+| Capa | Tecnología |
+|---|---|
+| Frontend | React 19, React Router 7, Vite 7, lucide-react |
+| Backend | Node ≥ 20.19 (recomendado 24 LTS), Express 5, TypeScript 5, Zod 4, helmet, express-rate-limit |
+| Datos | MongoDB Atlas + Mongoose 9 |
+| Email | Resend |
+
+## Estructura
+
+```
+├── backend/                 API (carpeta raíz del servicio en Render)
+│   └── src/
+│       ├── config/          env.ts (variables validadas) y db.ts (conexión con reintentos)
+│       ├── controllers/     lógica del formulario de contacto
+│       ├── emails/          plantillas HTML (todo dato del usuario se escapa)
+│       ├── middlewares/     rate limit y manejo de errores
+│       ├── models/          modelo Contact (Mongoose)
+│       ├── routes/          /api/contact, /health, /ready
+│       ├── utils/           envío de email y escapado de HTML
+│       └── validators/      esquema Zod del formulario
+├── frontend/                SPA (carpeta raíz del proyecto en Cloudflare Pages)
+│   ├── public/              favicons y _headers (cabeceras de Pages)
+│   └── src/                 pages, components, layouts, routes, styles
+└── docs/                    AUDIT.md, DEPLOYMENT.md, ROADMAP.md
+```
+
+## Desarrollo local
+
+Requisitos: Node 24 (o ≥ 20.19) y, opcionalmente, MongoDB local en `localhost:27017`.
+
+```powershell
+# Backend
 cd backend
 npm install
+copy .env.example .env   # completar solo lo necesario; en desarrollo casi todo tiene valor por defecto
+npm run dev              # http://localhost:4000
 
-Crear .env en /backend:
-
-env
-PORT=4000
-MONGODB_URI=mongodb://localhost:27017/ingarq
-bash
-npm run dev
-3. Configurar el frontend
-bash
-cd ../frontend
+# Frontend (otra terminal)
+cd frontend
 npm install
+npm run dev              # http://localhost:5173
+```
 
-Crear .env en /frontend:
+Sin `RESEND_API_KEY`, en desarrollo los emails **no se envían**: se muestran en la consola del backend.
 
-env
-VITE_API_URL=http://localhost:4000/api
-bash
-npm run dev
+### Scripts
 
-La app estará disponible en http://localhost:5173
+| Carpeta | Script | Qué hace |
+|---|---|---|
+| backend | `npm run dev` | servidor con recarga automática |
+| backend | `npm run build` | compila TypeScript a `dist/` |
+| backend | `npm start` | ejecuta `dist/server.js` (producción) |
+| frontend | `npm run dev` | servidor de desarrollo de Vite |
+| frontend | `npm run build` | compila a `dist/` |
+| frontend | `npm run lint` | ESLint |
 
-🔌 Endpoints principales
-Clientes
-Método	Endpoint	Descripción
-GET	/api/clientes	Listar todos los clientes
-GET	/api/clientes/:id	Obtener cliente por ID
-POST	/api/clientes	Crear cliente
-PUT	/api/clientes/:id	Actualizar cliente
-DELETE	/api/clientes/:id	Eliminar cliente
-Obras
-Método	Endpoint	Descripción
-GET	/api/obras	Listar todas las obras
-GET	/api/obras/:id	Obtener obra por ID
-POST	/api/obras	Crear obra
-PUT	/api/obras/:id	Actualizar obra
-DELETE	/api/obras/:id	Eliminar obra
-🗺️ Roadmap
- Autenticación de usuarios (JWT)
- Roles: admin / cliente
- Carga de imágenes de obras
- Deploy en producción
-👤 Autor
+## Variables de entorno
 
-Gastón Jeremías Reynoso GitHub · LinkedIn
+Ver [`backend/.env.example`](backend/.env.example) y [`frontend/.env.example`](frontend/.env.example).
+En producción, el backend **no arranca** si falta una variable obligatoria y avisa cuál es.
+
+## API
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| `POST` | `/api/contact` | Recibe `{ name, email, message }`. Responde `201 { ok: true }` o `400 { ok: false, error, fields }`. Límite: 5 envíos aceptados cada 15 min por IP. |
+| `GET` | `/health` | Liveness: el proceso responde. Health Check Path de Render. |
+| `GET` | `/ready` | Readiness: ping real a MongoDB (`503` si la base no responde). |
+
+## Despliegue y documentación
+
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Cloudflare, Render, Resend y procedimiento de deploy.
+- [docs/AUDIT.md](docs/AUDIT.md): auditoría técnica.
+- [docs/ROADMAP.md](docs/ROADMAP.md): estado y mejoras pendientes.
+- [CHANGELOG.md](CHANGELOG.md): registro de cambios.
+
+## Autoría
+
+Desarrollo original: Gastón Jeremías Reynoso. Mantenimiento y reactivación: Kairós.

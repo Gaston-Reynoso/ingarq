@@ -1,45 +1,16 @@
-Estructura:
+# IngArq — Frontend
+
+SPA en React 19 + Vite 7, publicada en Cloudflare Pages. La documentación general está en el
+[README principal](../README.md) y el despliegue en [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md).
+
+```
 src/
- ├── components/
- │     ├── Hero.jsx
- │     ├── Hero.css
- │     ├── Servicios.jsx
- │     ├── Servicios.css
- │     ├── Sobre.jsx
- │     ├── Sobre.css
- │     ├── Proyectos.jsx
- │     ├── Proyectos.css
- │     ├── Contacto.jsx
- │     ├── Contacto.css
- │     ├── Footer.jsx
- │     ├── Footer.css
- │     ├── Navbar.jsx
- │     ├── Navbar.css
- ├── IngArq.jsx
- └── IngArq.css (solo estilos globales, reset, variables, etc.)
+├── components/   common (WhatsApp), layout (Navbar, Footer), ui (Button, Card, Section, ServiceCard…)
+├── layouts/      MainLayout (navbar + contenido + footer)
+├── pages/        Home, Servicios, Sobre, Contacto, NotFound (Proyectos está desactivada)
+├── routes/       AppRoutes
+└── styles/       variables, estilos globales, Navbar y Footer
+public/_headers   cabeceras HTTP que aplica Cloudflare Pages
+```
 
- 📘 README — Backend IngArq (Node + Express + TypeScript + MongoDB + SendGrid)
-🚀 Descripción
-
-Este backend provee la API para la página web IngArq, permitiendo:
-
-Recibir mensajes desde el formulario de contacto del frontend.
-
-Guardarlos en una base de datos MongoDB.
-
-Enviar notificaciones por email usando SendGrid al administrador y al usuario.
-
-Tecnologías:
-
-Node.js + Express
-
-TypeScript
-
-MongoDB (Mongoose)
-
-SendGrid
-
-Zod para validación
-
-Dotenv
-
+La URL del backend se toma de `VITE_BACKEND_URL` **al compilar** (ver `.env.example`).
