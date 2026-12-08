@@ -197,9 +197,15 @@ que dispara el merge.
 2. Merge con **Create a merge commit** (conserva los 6 commits por bloque y permite revertir todo
    de una sola vez).
 3. El merge dispara dos despliegues automáticos:
-   - **Render** (el commit toca `backend/`). Con los comandos actuales (`npm install` y
-     `npm run build && node ./dist/server.js`): **verificado en local que funcionan con el código nuevo**.
+   - **Render** (el commit toca `backend/`), con los comandos que tenga configurados en ese momento.
    - **Pages** (producción), con las variables del paso 4.2.
+
+> ⚠️ **Incidente del 08/12/2026:** con el Start Command viejo (`npm run build && node ./dist/server.js`),
+> TypeScript se compilaba **dentro de la instancia Free (512 MB)**. Con las dependencias actualizadas,
+> `tsc` necesita unos 350 MB de heap (antes, unos 250 MB) y el deploy falló con
+> `JavaScript heap out of memory` (exit 134). Render mantuvo la versión anterior y no hubo corte.
+> La prueba local no lo detectó porque corrió sin ese límite de memoria. **Por eso los comandos del
+> paso 4.5 tienen que estar configurados antes de cualquier deploy de este código.**
 
 ### 4.4 Verificación inmediata (primeros 10 minutos)
 
@@ -223,9 +229,10 @@ curl.exe -s https://ingarq.com.ar/ | Select-String "Córdoba"
 Esperado: `{"status":"ok"}`, `{"status":"ready","database":"up"}`,
 `access-control-allow-origin: https://ingarq.com.ar` y el título nuevo del sitio.
 
-### 4.5 Render: separar compilación y arranque
+### 4.5 Render: separar compilación y arranque (obligatorio)
 
-Con el código nuevo ya funcionando, Render → **Settings** → **Build & Deploy**:
+Render → **Settings** → **Build & Deploy** (la compilación pasa al entorno de build y la instancia
+solo ejecuta el JavaScript ya compilado, unos 80 MB):
 
 | Campo | Antes | Después |
 |---|---|---|
