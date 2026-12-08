@@ -1,0 +1,47 @@
+# Changelog
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
+
+## [Sin publicar] — Rama `fix/reactivacion-p0-p1`
+
+### Seguridad
+- Dependencias del backend actualizadas dentro de la misma versión mayor (mongoose 9.13,
+  express 5.3, zod 4.6, resend 6.42): 0 vulnerabilidades en producción (antes 9, 2 críticas).
+- Frontend: react-router-dom 7.18 y `npm audit fix`: 0 vulnerabilidades.
+- Escapado de HTML en los emails; la confirmación al visitante ya no puede llevar contenido arbitrario.
+- CORS restringido a `ALLOWED_ORIGINS` (antes abierto a cualquier origen).
+- helmet, sin `X-Powered-By`, cuerpo JSON limitado a 10 KB.
+- Rate limit: 100 peticiones / 15 min en la API y 5 envíos aceptados / 15 min en el formulario.
+- Honeypot validado en el servidor.
+- Cabeceras de seguridad en Cloudflare Pages (`public/_headers`).
+
+### Agregado
+- `GET /health` (liveness) y `GET /ready` (ping a MongoDB).
+- Validación de variables de entorno al arrancar (`config/env.ts`).
+- Campos `adminNotified` y `autoreplySent` en las consultas guardadas.
+- Variables nuevas: `ALLOWED_ORIGINS`, `MONGO_DB_NAME`, `REPLY_TO_EMAIL`, `ENABLE_AUTOREPLY`.
+- Aviso de "servidor activándose" y precalentamiento del backend en `/contacto`.
+- SEO base: `lang="es"`, título, descripción, canonical y Open Graph.
+- Documentación: README, `.env.example`, `docs/AUDIT.md`, `docs/DEPLOYMENT.md`, `docs/ROADMAP.md`.
+- `engines` (Node ≥ 20.19), `.nvmrc` (24) y `.gitattributes` (LF).
+
+### Corregido
+- Script `npm start` roto (`node./dist/server.js`).
+- El backend ya no muere si MongoDB no responde: reintenta y `/ready` informa el estado.
+- Eliminado el log falso "Conectado a MongoDB".
+- El servidor ya no se cae al arrancar si falta la API key de Resend; se revisan los errores de envío.
+- El aviso al admin se envía aunque falle la confirmación al visitante.
+- Límite del mensaje unificado en 10–1000 caracteres (antes 500 en el frontend y 300 en el backend).
+- Errores del formulario en español y por campo (antes JSON crudo de Zod en inglés).
+- `Card` ignoraba `className`, `ServiceCard` no mostraba el texto en la home y `Section` ignoraba `subtitle`.
+- Logo roto en el email de confirmación; fecha en hora de Córdoba.
+- `.gitignore` del backend (`dsit` → `dist`); lint sin errores.
+
+### Cambiado
+- La base se fija con `MONGO_DB_NAME` (por defecto `IngArq`) para no escribir en `test`.
+- El honeypot pasa de `phone` a `website` (Chrome podía autocompletar "phone").
+- `POST /api/contact` responde `201 { ok: true }` sin devolver el documento.
+- Cierre ordenado ante `SIGTERM`.
+
+## 2026-08-02 — `0366932`
+Último estado previo a la reactivación (README). Backend desplegado en Render: `2efada3` (2026-03-11).

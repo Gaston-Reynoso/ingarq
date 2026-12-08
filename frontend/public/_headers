@@ -1,0 +1,10 @@
+# Cabeceras de seguridad para Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/)
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Los archivos de /assets llevan hash en el nombre: se pueden cachear un año
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

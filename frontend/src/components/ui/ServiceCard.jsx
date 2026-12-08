@@ -1,17 +1,17 @@
 import Card from "./Card";
 
-const ServiceCard = ({ title, description, icon: Icon }) => {
+// Acepta "text" (lo que pasa Home) o "description". Antes solo leía
+// "description" y las tarjetas de la home salían sin texto.
+const ServiceCard = ({ title, text, description, icon: Icon }) => {
   return (
     <Card className="service-card">
       <div className="service-icon">
-        <Icon size={32} />
+        <Icon size={32} aria-hidden="true" />
       </div>
 
       <h3>{title}</h3>
 
-      <p className="muted">
-        {description}
-      </p>
+      <p className="muted">{text ?? description}</p>
     </Card>
   );
 };
