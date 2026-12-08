@@ -1,33 +1,26 @@
+// env debe importarse primero: valida la configuración antes de todo lo demás.
+import { env } from "./config/env";
 import { app } from "./app";
-import { connectDB } from "./config/db";
-import dotenv from "dotenv";
+import { connectDB, disconnectDB } from "./config/db";
 
-/*if (process.env.DEV_MODE === "production") {
-  dotenv.config(); // Render / producción
-} else {
-  process.loadEnvFile(); // desarrollo local
-}*/
-
-dotenv.config();
-
-
-const PORT = process.env.PORT || 4000;
-const DEV_MODE = process.env.DEV_MODE;
-
-
-
-const start = async () => {
-  
-  app.listen(PORT, () => {
-    if (DEV_MODE === "development") {
-      console.log(`Servidor corriendo en puerto http://localhost:${PORT}`);
-    } else if (DEV_MODE === "production") {
-      console.log(`Servidor HTTP corriendo en producción`);
-    }
-    
-
-  connectDB();
+const server = app.listen(env.PORT, () => {
+  console.log(`[server] Escuchando en el puerto ${env.PORT} (${env.DEV_MODE})`);
 });
+
+void connectDB();
+
+/**
+ * Cierre ordenado: Render envía SIGTERM en cada deploy o reinicio.
+ * Dejamos de aceptar conexiones, terminamos las que están en curso
+ * y cerramos la conexión a la base.
+ */
+const shutdown = (signal: string) => {
+  console.log(`[server] ${signal} recibido, cerrando…`);
+  server.close(() => {
+    void disconnectDB().finally(() => process.exit(0));
+  });
+  setTimeout(() => process.exit(1), 10_000).unref();
 };
 
-start();
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on("SIGINT", () => shutdown("SIGINT"));

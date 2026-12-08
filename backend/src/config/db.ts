@@ -1,32 +1,44 @@
 import mongoose from "mongoose";
-import dotenv from "dotenv";
+import { env } from "./env";
 
-//process.loadEnvFile(); //Solo funciona en entornos de development
-/*if (process.env.DEV_MODE === "production") {
-  dotenv.config(); // Render / producción
-} else {
-  process.loadEnvFile(); // desarrollo local
-}*/
+const MAX_RETRY_DELAY_MS = 60_000;
 
-dotenv.config();
-
-
-const MONGO_URI = process.env.DEV_MODE === "production"
-  ? process.env.MONGO_URI
-  : "mongodb://localhost:27017/IngArq";
-
-export const connectDB = async () => {
+/**
+ * Conecta a MongoDB y, si falla, reintenta con espera creciente
+ * (2s, 4s, 8s... hasta 60s) en lugar de matar el proceso.
+ *
+ * Antes, un fallo de conexión ejecutaba process.exit(1): Render reiniciaba
+ * el servicio en bucle ("Exited with status 1"). Ahora el servidor sigue
+ * respondiendo y /ready informa 503 hasta que la base esté disponible.
+ */
+export const connectDB = async (attempt = 1): Promise<void> => {
   try {
-    if (!MONGO_URI){
-      console.error("MONGO_URI no está definida en las variables de entorno");
-    }
-    if(MONGO_URI){
-      await mongoose.connect(MONGO_URI);
-  } 
-    console.log("Conectado a MongoDB");
-  }
-  catch (error:any) {
-    console.error("Error conectando a MongoDB:", error.message);
-    process.exit(1);
+    await mongoose.connect(env.MONGO_URI, {
+      dbName: env.MONGO_DB_NAME,
+      serverSelectionTimeoutMS: 10_000,
+    });
+    console.log(`[db] Conectado a MongoDB (base: ${env.MONGO_DB_NAME})`);
+  } catch (error) {
+    const delay = Math.min(1000 * 2 ** attempt, MAX_RETRY_DELAY_MS);
+    const reason = error instanceof Error ? error.message : String(error);
+    console.error(
+      `[db] No se pudo conectar (intento ${attempt}): ${reason}. Reintento en ${delay / 1000}s`,
+    );
+    setTimeout(() => void connectDB(attempt + 1), delay);
   }
 };
+
+/** Ping real a la base: lo usa /ready (y mantiene activo el clúster). */
+export const pingDB = async (): Promise<boolean> => {
+  if (mongoose.connection.readyState !== 1 || !mongoose.connection.db) {
+    return false;
+  }
+  try {
+    await mongoose.connection.db.admin().ping();
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+export const disconnectDB = () => mongoose.disconnect();

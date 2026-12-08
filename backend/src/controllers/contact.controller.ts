@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import Contact from "../models/Contact";
 import { sendEmail } from "../utils/sendEmail";
 import { z } from "zod";
+import { env } from "../config/env";
 
 const ContactSchemaValidator = z.object({
   email: z.email({ pattern: z.regexes.email }),
@@ -72,18 +73,20 @@ const adminEmailHTML = (data: {
 
 
     // Email de confirmación al cliente
-   await sendEmail(
-  parsed.email,
-  "Hemos recibido tu mensaje — IngArq",
-  clientEmailHTML(parsed.name)
-  );
+   await sendEmail({
+      to: parsed.email,
+      subject: "Hemos recibido tu mensaje — IngArq",
+      html: clientEmailHTML(parsed.name),
+    });
 
         // Email al admin
-   await sendEmail(
-   process.env.ADMIN_EMAIL!,
-   "Nuevo contacto desde IngArq",
-   adminEmailHTML(parsed)
-  );
+   if (env.ADMIN_EMAIL) {
+      await sendEmail({
+        to: env.ADMIN_EMAIL,
+        subject: "Nuevo contacto desde IngArq",
+        html: adminEmailHTML(parsed),
+      });
+    }
 
     res.json({ ok: true, saved });
   } catch (error: any) {
