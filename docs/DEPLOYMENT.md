@@ -23,6 +23,10 @@ Leyenda: ✅ verificado · 🔎 verificar en el panel al hacerlo.
 
 ## Etapa 3 — Dominios, HTTPS y correo
 
+> **Estado (08/12/2026), verificado públicamente:** 3.1 a 3.4 ✅ completos. 3.5: los registros
+> SPF, DKIM, MX (`sa-east-1`) y DMARC están publicados ✅; falta confirmar *Verified* en Resend y
+> desactivar el tracking. DNSSEC y HSTS quedan para la Etapa 5.
+
 Orden recomendado: 3.1 → 3.2 → 3.3 → 3.4 → 3.5. Los pasos 3.4 y 3.5 son independientes entre sí.
 Ninguno cambia código ni hace deploys.
 
@@ -139,58 +143,137 @@ Cuando el dominio quede **Verified**, `FROM_EMAIL` en Render tiene que usar ese 
 
 ## Etapa 4 — Deploy de la rama de reactivación (requiere autorización)
 
-### 4.1 Antes del merge
+Rama: `fix/reactivacion-p0-p1` (6 commits sobre `master` `0366932`). Vista previa:
+<https://fix-reactivacion-p0-p1.ingarq.pages.dev>.
 
-1. **Render → Environment** (elegí *Save* sin redeploy si lo ofrece; el código actual las ignora):
+**Principio:** primero se cargan las variables (no rompen nada porque el código actual las
+ignora); después se hace el merge, que despliega solo; recién entonces se cambian los comandos de
+Render. Cada paso se puede revertir sin depender del siguiente.
 
-   | Variable | Valor |
-   |---|---|
-   | `ALLOWED_ORIGINS` | `https://ingarq.com.ar,https://www.ingarq.com.ar,https://ingarq.pages.dev` |
-   | `NODE_VERSION` | `24` |
-   | `MONGO_DB_NAME` | `IngArq` (opcional; es el valor por defecto) |
-   | `ENABLE_AUTOREPLY` | `true` |
-   | `REPLY_TO_EMAIL` | opcional (ver 3.5) |
-   | `FROM_EMAIL` | dirección en `ingarq.com.ar`, cuando Resend esté *Verified* |
+### 4.0 Condiciones previas (todas obligatorias)
 
-   `DEV_MODE=production`, `MONGO_URI`, `RESEND_API_KEY` y `ADMIN_EMAIL` ya existen.
-   **`ALLOWED_ORIGINS` tiene que estar cargada antes del merge**: sin ella, el backend nuevo no arranca
-   en producción (falla de forma segura y Render mantiene la versión anterior).
+- [ ] Resend muestra `ingarq.com.ar` como **Verified**; click tracking y open tracking desactivados.
+- [ ] Definida la dirección de `FROM_EMAIL` en `ingarq.com.ar` (por ejemplo `IngArq <no-reply@ingarq.com.ar>`).
+- [ ] Decidido `REPLY_TO_EMAIL` (o se deja vacía).
+- [ ] Pull Request revisado.
+- [ ] Horario de poco tráfico y 30 minutos disponibles para seguir los logs.
 
-2. **Cloudflare Pages → Settings → Variables and Secrets** (en *Production* **y** *Preview*):
-   - `NODE_VERSION` = `24`
-   - `VITE_BACKEND_URL` = `https://api.ingarq.com.ar` (cuando 3.4 esté verificado; mientras tanto
-     se mantiene `https://ingarq-w8tq.onrender.com`).
+### 4.1 Render: variables de entorno (sin desplegar código)
 
-3. **Vista previa opcional:** al hacer push de la rama, Pages genera una URL de vista previa
-   (`<rama>.ingarq.pages.dev`). El backend de producción todavía tiene CORS abierto, así que la
-   vista previa funciona contra él. Render no tiene previews (están desactivadas): el backend se
-   prueba en local.
+Render → servicio `ingarq` → **Environment** → **Edit**:
 
-### 4.2 Merge y deploy
-
-1. Merge de `fix/reactivacion-p0-p1` a `master` (Pull Request revisado).
-2. Render despliega solo (el commit toca `backend/`). El Start Command actual
-   (`npm run build && node ./dist/server.js`) **sigue funcionando** con el código nuevo.
-3. Pages despliega solo el frontend.
-4. Comprobar `https://api.ingarq.com.ar/health` → `{"status":"ok"}` y `/ready` → `{"status":"ready"}`.
-
-### 4.3 Separar compilación y arranque en Render
-
-Render → **Settings** → **Build & Deploy**:
-
-| Campo | Valor nuevo | Por qué |
+| Variable | Acción | Valor |
 |---|---|---|
-| Build Command | `npm ci && npm run build` | instala exactamente el lockfile y compila **durante el deploy** |
-| Start Command | `npm start` | arranca más rápido (sin compilar en cada arranque en frío) |
-| Health Check Path | `/health` | Render solo pasa tráfico a la versión nueva si responde |
+| `ALLOWED_ORIGINS` | agregar | `https://ingarq.com.ar,https://www.ingarq.com.ar,https://ingarq.pages.dev` |
+| `NODE_VERSION` | agregar | `24` |
+| `MONGO_DB_NAME` | agregar | `IngArq` |
+| `ENABLE_AUTOREPLY` | agregar | `true` |
+| `FROM_EMAIL` | actualizar | dirección en `ingarq.com.ar` |
+| `REPLY_TO_EMAIL` | agregar (opcional) | casilla que recibe las respuestas |
+| `DEV_MODE`, `MONGO_URI`, `RESEND_API_KEY`, `ADMIN_EMAIL` | sin cambios | — |
 
-Luego **Manual Deploy → Deploy latest commit**.
+Guardá con **Save only** si el panel lo ofrece. Si redespliega igual, no pasa nada: vuelve a
+desplegar `2efada3`, que ignora las variables nuevas.
 
-### 4.4 Rollback
+> **`ALLOWED_ORIGINS` es obligatoria antes del merge.** Sin ella, el código nuevo no arranca en
+> producción: se detiene antes de abrir el puerto y avisa qué falta. Render marca ese deploy como
+> fallido y **sigue sirviendo la versión anterior**, así que el error es seguro, pero frena el deploy.
 
-- Render → **Events** → deploy anterior → **Rollback**.
-- Pages → **Deployments** → deploy anterior → **Rollback to this deployment**.
-- Las variables nuevas no rompen la versión anterior (las ignora).
+### 4.2 Cloudflare Pages: variables (sin desplegar)
+
+Workers & Pages → `ingarq` → **Settings** → **Variables and Secrets**, en **Production** y en **Preview**:
+
+| Variable | Valor |
+|---|---|
+| `VITE_BACKEND_URL` | `https://api.ingarq.com.ar` (sin barra final) |
+| `NODE_VERSION` | `24` 🔎 si el build de Pages no la acepta, usar `22` |
+
+Cambiar una variable **no** modifica el sitio publicado: se aplica en el próximo build, que es el
+que dispara el merge.
+
+### 4.3 Pull Request y merge
+
+1. Abrir el PR `fix/reactivacion-p0-p1` → `master` y revisar el diff.
+2. Merge con **Create a merge commit** (conserva los 6 commits por bloque y permite revertir todo
+   de una sola vez).
+3. El merge dispara dos despliegues automáticos:
+   - **Render** (el commit toca `backend/`). Con los comandos actuales (`npm install` y
+     `npm run build && node ./dist/server.js`): **verificado en local que funcionan con el código nuevo**.
+   - **Pages** (producción), con las variables del paso 4.2.
+
+### 4.4 Verificación inmediata (primeros 10 minutos)
+
+En **Render → Logs** deben aparecer:
+
+```
+[server] Escuchando en el puerto 10000 (production)
+[db] Conectado a MongoDB (base: IngArq)
+```
+
+Si aparece `[config] Variables de entorno inválidas o faltantes`, corregí la variable indicada y
+volvé a desplegar el mismo commit (Manual Deploy).
+
+```powershell
+curl.exe -s https://api.ingarq.com.ar/health
+curl.exe -s https://api.ingarq.com.ar/ready
+curl.exe -sI -X OPTIONS -H "Origin: https://ingarq.com.ar" -H "Access-Control-Request-Method: POST" https://api.ingarq.com.ar/api/contact
+curl.exe -s https://ingarq.com.ar/ | Select-String "Córdoba"
+```
+
+Esperado: `{"status":"ok"}`, `{"status":"ready","database":"up"}`,
+`access-control-allow-origin: https://ingarq.com.ar` y el título nuevo del sitio.
+
+### 4.5 Render: separar compilación y arranque
+
+Con el código nuevo ya funcionando, Render → **Settings** → **Build & Deploy**:
+
+| Campo | Antes | Después |
+|---|---|---|
+| Build Command | `npm install` | `npm ci && npm run build` |
+| Start Command | `npm run build && node ./dist/server.js` | `node dist/server.js` |
+| Health Check Path | (vacío) | `/health` |
+
+Luego **Manual Deploy → Deploy latest commit** y repetir las comprobaciones de 4.4.
+
+- **`node dist/server.js` y no `npm start`:** funciona igual con el código nuevo y con el viejo,
+  cuyo script `start` estaba roto. Así, un rollback a `2efada3` no falla por el Start Command.
+  Además, la señal SIGTERM llega directo a Node, sin pasar por npm.
+- **`npm ci`:** instala exactamente lo que dice el lockfile. Las dependencias de desarrollo
+  (TypeScript) se instalan porque `NODE_ENV` no está definida en Render.
+- **Health Check Path:** Render solo manda tráfico a la versión nueva cuando `/health` responde 200.
+  Eso evita cortes durante los deploys.
+
+### 4.6 Prueba funcional (con autorización: crea un registro y envía emails)
+
+1. Enviar una consulta real desde <https://ingarq.com.ar/contacto>.
+2. Llega el aviso a `ADMIN_EMAIL`, y "Responder" apunta al visitante.
+3. Llega la confirmación. En el correo, "Mostrar original" debe dar **SPF, DKIM y DMARC = PASS**.
+4. En Atlas → `IngArq.contacts`: el documento tiene `adminNotified: true` y `autoreplySent: true`.
+
+### 4.7 Rollback
+
+**Cuándo hacerlo:** `/health` no responde 200 cinco minutos después del deploy, el sitio no carga
+o el formulario devuelve errores 5xx.
+
+| Pieza | Cómo | Tiempo |
+|---|---|---|
+| Frontend | Pages → **Deployments** → deploy de producción anterior → **Rollback to this deployment** | inmediato, sin rebuild |
+| Backend | Render → **Events** → deploy anterior exitoso (`2efada3`) → **Rollback** | ~1–3 min |
+| Comandos de Render | Volver a los valores "Antes" de 4.5 (solo si el problema aparece después de 4.5) | — |
+| Variables | No hace falta tocarlas: la versión anterior las ignora | — |
+| DNS | Sin cambios en esta etapa | — |
+
+**Compatibilidad cruzada** (permite revertir solo una pieza):
+
+- *Frontend viejo + backend nuevo:* compatible. El frontend viejo llama a `ingarq-w8tq.onrender.com`,
+  que es el mismo servicio. El origen `https://ingarq.com.ar` está en `ALLOWED_ORIGINS`, el campo
+  `phone` se ignora y la respuesta `{ ok: true }` es la que espera.
+  ⚠️ Mensajes de más de 1000 caracteres: el frontend viejo permite hasta 500, así que no ocurre.
+- *Frontend nuevo + backend viejo:* compatible (el backend viejo tiene CORS abierto). Pero un
+  mensaje de 301 a 1000 caracteres falla con el límite viejo de 300.
+
+**Si el rollback va a durar:** revertir el merge en GitHub con un PR de *Revert* para que `master`
+coincida con lo publicado. Ese revert dispara de nuevo el despliegue automático.
 
 ---
 

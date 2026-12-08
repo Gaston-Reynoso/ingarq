@@ -10,8 +10,8 @@ Actualizado: 08/12/2026.
 | 0. Respaldo inicial de Atlas | ✅ Omitido con autorización: solo datos de prueba, no se borran | — |
 | 0. Atlas reactivado (estaba pausado por inactividad) | ✅ Resuelto; Render se recuperó | Kairós |
 | 1. Zona en Cloudflare y delegación en NIC | ✅ Completada (08/12/2026); delegación verificada públicamente | Kairós |
-| 2. Correcciones P0/P1 en la rama `fix/reactivacion-p0-p1` | ✅ Implementadas y verificadas en local; **sin push** | Kairós (código) |
-| 3. Dominio en Pages, `www`, `api` en Render, HTTPS y Resend | ⏳ En curso ([DEPLOYMENT.md](DEPLOYMENT.md#etapa-3--dominios-https-y-correo)) | Kairós (paneles) |
+| 2. Correcciones P0/P1 en la rama `fix/reactivacion-p0-p1` | ✅ Implementadas, verificadas en local y publicadas en GitHub (vista previa en Pages); sin merge | Kairós (código) |
+| 3. Dominio en Pages, `www`, `api` en Render, HTTPS y Resend | ✅ DNS, HTTPS y redirecciones verificados (08/12/2026) · ⏳ confirmar *Verified* en Resend | Kairós (paneles) |
 | 4. Push, Pull Request, merge y deploy | ⏸ Requiere autorización | Kairós |
 | 5. Pruebas posdespliegue, monitoreo, redirección de pages.dev, HSTS | Pendiente | Kairós |
 
