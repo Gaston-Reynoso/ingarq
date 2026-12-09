@@ -2,7 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
-## [Sin publicar] — Rama `fix/reactivacion-p0-p1`
+## [Sin publicar]
+
+### Cambiado
+- Formulario de contacto: el aviso que aparece si el envío demora más de 5 s ahora dice solo
+  "Enviando…" (antes avisaba que el servidor se estaba activando).
+
+### Documentación
+- DEPLOYMENT.md: la compilación en Render debe hacerse en el Build Command. Compilar en el arranque
+  agota la memoria de la instancia Free (incidente del 08/12/2026, sin corte de servicio).
+- DEPLOYMENT.md: Pages usa `NODE_VERSION=22` (con 24 falló el build) y Production apunta a la
+  URL de Render por decisión del cliente.
+
+## 2026-12-08 — Reactivación (PR #1, `c776838`)
 
 ### Seguridad
 - Dependencias del backend actualizadas dentro de la misma versión mayor (mongoose 9.13,

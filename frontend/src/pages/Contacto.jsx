@@ -167,7 +167,7 @@ const Contacto = () => {
 
         <div aria-live="polite">
           {status.loading && status.slow && (
-            <p className="info-msg">El servidor se está activando, puede demorar hasta un minuto…</p>
+            <p className="info-msg">Enviando…</p>
           )}
           {status.success && <p className="success-msg">{status.success}</p>}
           {status.error && <p className="error-msg">{status.error}</p>}
