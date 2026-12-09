@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+### Cambiado
+- Formulario de contacto: el aviso que aparece si el envío demora más de 5 s ahora dice solo
+  "Enviando…" (antes avisaba que el servidor se estaba activando).
+
 ### Documentación
 - DEPLOYMENT.md: la compilación en Render debe hacerse en el Build Command. Compilar en el arranque
   agota la memoria de la instancia Free (incidente del 08/12/2026, sin corte de servicio).
