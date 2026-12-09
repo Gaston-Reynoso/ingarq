@@ -185,8 +185,14 @@ Workers & Pages → `ingarq` → **Settings** → **Variables and Secrets**, en 
 
 | Variable | Valor |
 |---|---|
-| `VITE_BACKEND_URL` | `https://api.ingarq.com.ar` (sin barra final) |
-| `NODE_VERSION` | `24` 🔎 si el build de Pages no la acepta, usar `22` |
+| `VITE_BACKEND_URL` | `https://api.ingarq.com.ar` (sin barra final) — ver nota |
+| `NODE_VERSION` | `22` (con `24` el build de Pages falló el 08/12/2026) |
+
+> **Estado real (08/12/2026):** Production sigue con `VITE_BACKEND_URL=https://ingarq-w8tq.onrender.com`,
+> por decisión del cliente. Funciona porque es el mismo servicio y CORS acepta el origen del sitio.
+> Si se recrea el servicio de Render, su URL cambia: hay que actualizar esta variable y hacer
+> **Retry** del deploy (mover el CNAME de `api` no alcanza). Para pasar al dominio propio basta
+> con cambiar la variable a `https://api.ingarq.com.ar` y reintentar.
 
 Cambiar una variable **no** modifica el sitio publicado: se aplica en el próximo build, que es el
 que dispara el merge.
