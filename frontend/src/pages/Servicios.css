@@ -17,13 +17,9 @@
 /* CARD */
 
 .servicio{
-  background: linear-gradient(
-    180deg,
-    rgba(255,255,255,0.04),
-    rgba(255,255,255,0.02)
-  );
+  background: linear-gradient(180deg, var(--color-surface), var(--color-surface-2));
 
-  border:1px solid rgba(255,255,255,0.05);
+  border:1px solid var(--color-border);
   border-radius:12px;
 
   padding:1.4rem;
@@ -39,8 +35,8 @@
 
 .servicio:hover{
   transform:translateY(-6px);
-  border-color:rgba(255,255,255,0.12);
-  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  border-color:var(--color-border-hover);
+  box-shadow:0 10px 30px var(--color-shadow-hover);
 }
 
 
@@ -54,11 +50,11 @@
 
   background:linear-gradient(
     180deg,
-    var(--primary-1),
-    var(--primary-2)
+    var(--color-accent),
+    var(--color-accent-2)
   );
 
-  color:#111;
+  color: var(--color-on-accent);
 
   display:flex;
   align-items:center;
@@ -85,7 +81,7 @@
   margin:.6rem 0 1.2rem;
   padding-left:1rem;
 
-  color:var(--muted);
+  color:var(--color-text);
   font-size:.9rem;
 }
 
@@ -110,11 +106,11 @@
 
   background:linear-gradient(
     180deg,
-    var(--primary-1),
-    var(--primary-2)
+    var(--color-accent),
+    var(--color-accent-2)
   );
 
-  color:#111;
+  color: var(--color-on-accent);
   text-decoration:none;
 
   transition:all .2s ease;
@@ -125,15 +121,7 @@
 
 .btn-servicio:hover{
   transform:translateY(-2px);
-  box-shadow:0 6px 16px rgba(0,0,0,.35);
-}
-
-
-/* TEXTO MUTED */
-
-.muted{
-  color:var(--muted);
-  font-size:.95rem;
+  box-shadow:0 6px 16px var(--color-shadow-button);
 }
 
 
@@ -166,5 +154,5 @@
 .icon-placeholder svg{
   width:24px;
   height:24px;
-  stroke:#111;
+  stroke: var(--color-on-accent);
 }

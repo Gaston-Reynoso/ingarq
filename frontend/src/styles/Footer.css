@@ -1,6 +1,6 @@
 .footer {
   width: 100%;
-  background: var(--bg-dark);
+  background: var(--color-footer-bg);
   padding: 3rem 0;
 }
 
@@ -26,10 +26,10 @@
 }
 
 .footer a {
-  color: var(--text-muted);
+  color: var(--color-text-muted);
   text-decoration: none;
 }
 
 .footer a:hover {
-  color: var(--primary-1);
+  color: var(--color-accent);
 }

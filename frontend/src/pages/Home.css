@@ -10,7 +10,7 @@
   padding: 2rem 1.5rem;
 
   background:
-    linear-gradient(rgba(44,62,80,0.82), rgba(44,62,80,0.82)),
+    linear-gradient(var(--color-hero-overlay), var(--color-hero-overlay)),
     url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80");
 
   background-size: cover;
@@ -35,8 +35,8 @@
 
   background: linear-gradient(
     90deg,
-    var(--primary-1),
-    var(--primary-2)
+    var(--color-accent),
+    var(--color-accent-2)
   );
 
   -webkit-background-clip: text;
@@ -45,7 +45,7 @@
 }
 
 .hero-sub {
-  color: var(--text-muted);
+  color: var(--color-text-muted);
   margin-top: 1rem;
   margin-bottom: 1.5rem;
   font-size: 1.05rem;
@@ -88,12 +88,12 @@
 
 .home-cta {
   text-align: center;
-  background: var(--bg-soft);
+  background: var(--color-band);
   border-radius: var(--radius-lg);
 }
 
 .icon-placeholder svg{
   width:24px;
   height:24px;
-  stroke:#111;
+  stroke: var(--color-on-accent);
 }

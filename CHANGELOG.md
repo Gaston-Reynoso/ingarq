@@ -26,6 +26,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Componente `DropdownItem` y sus estilos (sin uso).
 
 ### Cambiado
+- Colores centralizados como variables `--color-*` en `variables.css`, sin cambios visibles en
+  Chromium. Se corrigen las referencias a variables inexistentes; el fondo `#121212` queda fijado
+  en lugar de depender del navegador.
 - Formulario de contacto: el aviso que aparece si el envío demora más de 5 s ahora dice solo
   "Enviando…" (antes avisaba que el servidor se estaba activando).
 
