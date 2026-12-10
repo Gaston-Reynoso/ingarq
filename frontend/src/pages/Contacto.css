@@ -85,21 +85,77 @@
 
 /* Estilos de mensaje de error (Asegúrate de que existan) */
 .error-msg {
-    color: var(--error);
-    background-color: #ffe0e0;
-    border-left: 3px solid var(--error);
-    margin-top: 5px;
-    padding: 5px 10px;
-    font-size: 0.9em;
-    background-color: #ffe0e0;
+  /* Más oscuro que --error: sobre este fondo claro cumple WCAG AA. */
+  color: #9f1f1f;
+  background-color: #ffe0e0;
+  border-left: 3px solid var(--error);
+  margin-top: 5px;
+  padding: 5px 10px;
+  font-size: 0.9em;
 }
 
-
 .success-msg {
-  margin-top: 10px;
-  color: #00ffbf;
-  font-weight: bold;
   color: var(--success);
+  background-color: rgba(46, 204, 113, 0.12);
+  border: 1px solid var(--success);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.success-msg,
+.form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.success-msg svg,
+.form-error svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.form-error a,
+.form-error a:hover {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Indicador de envío: no hay progreso medible, solo actividad. */
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 3px solid var(--primary-1);
+  outline-offset: 2px;
+}
+
+.contact-form input[aria-invalid="true"],
+.contact-form textarea[aria-invalid="true"] {
+  box-shadow: 0 0 0 2px var(--error);
 }
 
 

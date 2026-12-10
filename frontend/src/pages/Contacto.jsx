@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { CircleAlert, CircleCheck } from "lucide-react";
 import "./Contacto.css";
+import { WHATSAPP_URL } from "../config/whatsapp";
 
 // Deben coincidir con backend/src/validators/contact.schema.ts
 const MIN_LENGTH = 10;
@@ -16,12 +18,22 @@ const API_URL = (
 ).replace(/\/+$/, "");
 
 const EMPTY_FORM = { name: "", email: "", message: "", website: "" };
+const IDLE = { loading: false, slow: false, success: null, error: null, help: false };
+const VISIBLE_FIELDS = ["name", "email", "message"];
+
+// Lleva el foco al primer campo con error, en el orden en que se ven.
+const focusFirstInvalid = (errors) => {
+  const field = VISIBLE_FIELDS.find((name) => errors[name]);
+  if (field) document.getElementById(`contact-${field}`)?.focus();
+};
 
 const Contacto = () => {
   const [form, setForm] = useState(EMPTY_FORM);
-  const [status, setStatus] = useState({ loading: false, slow: false, success: null, error: null });
+  const [status, setStatus] = useState(IDLE);
   const [validationErrors, setValidationErrors] = useState({});
   const slowTimer = useRef(null);
+  // Bloquea un segundo envío antes de que el botón llegue a deshabilitarse.
+  const sending = useRef(false);
 
   // Precalentamiento: despierta el backend mientras el visitante escribe.
   useEffect(() => {
@@ -39,6 +51,8 @@ const Contacto = () => {
       });
     }
     setForm((prev) => ({ ...prev, [name]: value }));
+    // Al escribir de nuevo, el resultado del envío anterior deja de mostrarse.
+    if (!status.loading && (status.success || status.error)) setStatus(IDLE);
   };
 
   const validateForm = () => {
@@ -55,29 +69,34 @@ const Contacto = () => {
     }
 
     setValidationErrors(errors);
-    return Object.keys(errors).length === 0;
+    return errors;
   };
 
   const finish = (next) => {
     clearTimeout(slowTimer.current);
-    setStatus({ loading: false, slow: false, success: null, error: null, ...next });
+    sending.current = false;
+    setStatus({ ...IDLE, ...next });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (sending.current) return;
 
-    if (!validateForm()) {
+    const errors = validateForm();
+    if (Object.keys(errors).length > 0) {
       finish({ error: "Por favor, corregí los campos marcados." });
+      focusFirstInvalid(errors);
       return;
     }
 
     if (!API_URL) {
       console.error("VITE_BACKEND_URL no está configurada en este build.");
-      finish({ error: "El formulario no está disponible en este momento. Escribinos por WhatsApp." });
+      finish({ error: "El formulario no está disponible en este momento.", help: true });
       return;
     }
 
-    setStatus({ loading: true, slow: false, success: null, error: null });
+    sending.current = true;
+    setStatus({ ...IDLE, loading: true });
     slowTimer.current = setTimeout(
       () => setStatus((prev) => ({ ...prev, slow: true })),
       SLOW_NOTICE_MS,
@@ -102,13 +121,20 @@ const Contacto = () => {
       }
 
       if (data?.fields) setValidationErrors(data.fields);
-      finish({ error: data?.error ?? "No pudimos enviar tu mensaje. Intentá de nuevo en unos minutos." });
+      finish({
+        error: data?.error ?? "No pudimos enviar tu mensaje. Intentá de nuevo en unos minutos.",
+        help: !data?.fields,
+      });
+      if (data?.fields) focusFirstInvalid(data.fields);
     } catch (err) {
+      // Si se agotó el tiempo, el servidor pudo haber recibido la consulta:
+      // no se invita a reenviar sin más, para no duplicarla.
       const timedOut = err?.name === "TimeoutError";
       finish({
         error: timedOut
-          ? "El servidor tardó demasiado en responder. Intentá de nuevo o escribinos por WhatsApp."
+          ? "El servidor tardó demasiado y no pudimos confirmar el envío. Es posible que tu mensaje haya llegado: consultanos antes de reenviarlo."
           : "No pudimos conectar con el servidor. Revisá tu conexión e intentá de nuevo.",
+        help: true,
       });
     }
   };
@@ -118,6 +144,8 @@ const Contacto = () => {
     name,
     value: form[name],
     onChange: handleChange,
+    // Durante el envío no se edita: al terminar bien, el formulario se vacía.
+    readOnly: status.loading,
     "aria-invalid": validationErrors[name] ? "true" : undefined,
     "aria-describedby": validationErrors[name] ? `contact-${name}-error` : undefined,
   });
@@ -134,7 +162,7 @@ const Contacto = () => {
       <h2>Contacto</h2>
       <p className="contact-subtitle">¿Tenés un proyecto en mente? Escribinos 👇</p>
 
-      <form className="contact-form" onSubmit={handleSubmit} noValidate>
+      <form className="contact-form" onSubmit={handleSubmit} noValidate aria-busy={status.loading}>
         <label htmlFor="contact-name" className="sr-only">Nombre</label>
         <input type="text" placeholder="Tu nombre" autoComplete="name" required maxLength={100} {...fieldProps("name")} />
         {fieldError("name")}
@@ -162,6 +190,7 @@ const Contacto = () => {
         </div>
 
         <button type="submit" disabled={status.loading}>
+          {status.loading && <span className="spinner" aria-hidden="true" />}
           {status.loading ? "Enviando…" : "Enviar mensaje"}
         </button>
 
@@ -169,8 +198,28 @@ const Contacto = () => {
           {status.loading && status.slow && (
             <p className="info-msg">Enviando…</p>
           )}
-          {status.success && <p className="success-msg">{status.success}</p>}
-          {status.error && <p className="error-msg">{status.error}</p>}
+          {status.success && (
+            <p className="success-msg">
+              <CircleCheck size={20} aria-hidden="true" />
+              <span>{status.success}</span>
+            </p>
+          )}
+          {status.error && (
+            <p className="error-msg form-error">
+              <CircleAlert size={20} aria-hidden="true" />
+              <span>
+                {status.error}
+                {status.help && (
+                  <>
+                    {" "}
+                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                      Escribinos por WhatsApp
+                    </a>
+                  </>
+                )}
+              </span>
+            </p>
+          )}
         </div>
       </form>
     </section>

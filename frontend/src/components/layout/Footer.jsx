@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "../../styles/Footer.css";
+import { WHATSAPP_URL } from "../../config/whatsapp";
 
 const Footer = () => {
   return (
@@ -21,7 +22,7 @@ const Footer = () => {
             <Link to="/contacto">Contacto</Link>
 
             <a
-              href={`https://wa.me/5493512723889?text=${encodeURIComponent('Hola! Quiero más info sobre IngArq')}`}
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
             >

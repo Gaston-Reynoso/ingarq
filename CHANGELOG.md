@@ -5,6 +5,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ## [Sin publicar]
 
 ### Agregado
+- Formulario de contacto: indicador de envío, avisos de éxito y error con ícono, enlace a WhatsApp
+  cuando el envío falla, foco en el primer campo inválido y campos de solo lectura mientras se envía.
+  Si se agota el tiempo de espera, avisa que el mensaje pudo haber llegado antes de reenviarlo.
 - Transición de entrada al cambiar de página (CSS, 240 ms; se omite con `prefers-reduced-motion`).
 - Al navegar se empieza arriba y con Atrás y Adelante se recupera la posición anterior.
 - El foco pasa al contenido al cambiar de página.
