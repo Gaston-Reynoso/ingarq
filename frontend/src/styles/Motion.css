@@ -1,0 +1,81 @@
+/* Animaciones de componentes: solo opacidad y transform. */
+
+/* --- Aparición al hacer scroll (ver hooks/useReveal.js) --- */
+.reveal-pending {
+  opacity: 0;
+}
+
+.reveal-in {
+  /* "backwards": se mantiene oculto durante el retardo, sin dejar estilos al final. */
+  animation: reveal 500ms ease-out var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@media print {
+  .reveal-pending {
+    opacity: 1;
+  }
+}
+
+/* --- Hero: solo desplazamiento, sin opacidad, para no demorar el texto principal --- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-content > * {
+    animation: hero-rise 600ms ease-out backwards;
+  }
+
+  .hero-content > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .hero-content > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+
+/* --- Tarjetas de la portada --- */
+@media (hover: hover) {
+  .service-card {
+    transition: transform 0.25s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* --- Movimiento reducido: sin desplazamientos --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ui-button,
+  .service-card,
+  .servicio,
+  .stat,
+  .btn-servicio,
+  .contact-form button {
+    transition: none;
+  }
+
+  .ui-button:hover,
+  .service-card:hover,
+  .servicio:hover,
+  .stat:hover,
+  .btn-servicio:hover,
+  .contact-form button:hover {
+    transform: none;
+  }
+}

@@ -5,6 +5,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ## [Sin publicar]
 
 ### Agregado
+- Aparición discreta de títulos y tarjetas al hacer scroll, entrada del hero y elevación de las
+  tarjetas de la portada; todo se desactiva con `prefers-reduced-motion`.
 - Formulario de contacto: indicador de envío, avisos de éxito y error con ícono, enlace a WhatsApp
   cuando el envío falla, foco en el primer campo inválido y campos de solo lectura mientras se envía.
   Si se agota el tiempo de espera, avisa que el mensaje pudo haber llegado antes de reenviarlo.

@@ -45,7 +45,7 @@ const Home = () => {
 
       {/* SOBRE INGARQ */}
       <section className="home-about">
-        <div className="container">
+        <div className="container" data-reveal>
 
           <h2>Un estudio al servicio de la construcción</h2>
 
@@ -68,7 +68,7 @@ const Home = () => {
       <section className="home-services">
         <div className="container">
 
-          <h2>Servicios</h2>
+          <h2 data-reveal>Servicios</h2>
 
           <div className="services-grid">
 
@@ -98,7 +98,7 @@ const Home = () => {
 
           </div>
 
-          <div className="services-cta">
+          <div className="services-cta" data-reveal>
             <Link to="/servicios">
               <Button>Ver todos los servicios</Button>
             </Link>
@@ -110,7 +110,7 @@ const Home = () => {
 
       {/* CTA FINAL */}
       <section className="home-cta">
-        <div className="container">
+        <div className="container" data-reveal>
 
           <h2>¿Tenés un proyecto en mente?</h2>
 

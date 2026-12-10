@@ -112,7 +112,7 @@ const Servicios = () => {
     const Icon = s.icon;
 
     return (
-      <div key={i} className="servicio">
+      <div key={i} className="servicio" data-reveal>
 
         <div className="icon-placeholder">
           <Icon size={24} />

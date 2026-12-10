@@ -4,7 +4,7 @@ import Card from "./Card";
 // "description" y las tarjetas de la home salían sin texto.
 const ServiceCard = ({ title, text, description, icon: Icon }) => {
   return (
-    <Card className="service-card">
+    <Card className="service-card" data-reveal>
       <div className="service-icon">
         <Icon size={32} aria-hidden="true" />
       </div>
