@@ -4,7 +4,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+### Agregado
+- Transición de entrada al cambiar de página (CSS, 240 ms; se omite con `prefers-reduced-motion`).
+- Al navegar se empieza arriba y con Atrás y Adelante se recupera la posición anterior.
+- El foco pasa al contenido al cambiar de página.
+
 ### Corregido
+- Servicios: "Consultar servicio" ya no recarga todo el sitio.
 - Header: vuelve a quedar fijo (el `overflow-x: hidden` en `html` y `body` anulaba `position: sticky`).
 - Menú móvil: ya no se desplaza con el header; se cierra con Escape, tocando fuera, al navegar y al
   pasar a escritorio; bloquea el scroll, gestiona el foco, tiene atributos ARIA, ícono de cierre,

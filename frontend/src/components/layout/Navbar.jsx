@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import "../../styles/Navbar.css";
 import icon from "../../assets/icon.png";
@@ -12,6 +12,7 @@ const Navbar = () => {
   const [openMenu, setOpenMenu] = useState(false);
   const toggleRef = useRef(null);
   const menuRef = useRef(null);
+  const lastScrollRef = useRef(0);
 
   // Cierra el menú ante cualquier cambio de ruta, incluidos Atrás y Adelante.
   // Se ajusta durante el render para no encadenar un efecto.
@@ -25,16 +26,20 @@ const Navbar = () => {
 
   const closeMenu = () => setOpenMenu(false);
 
-  useEffect(() => {
-    let lastScroll = window.scrollY;
+  // Al cambiar de ruta, ScrollManager mueve la página: ese salto no cuenta como
+  // "bajar" y no debe ocultar el header.
+  useLayoutEffect(() => {
+    lastScrollRef.current = window.scrollY;
+  }, [locationKey]);
 
+  useEffect(() => {
     const handleScroll = () => {
       // Safari iOS informa valores negativos durante el rebote.
       const currentScroll = Math.max(window.scrollY, 0);
 
       setScrolled(currentScroll > 20);
-      setHidden(currentScroll > lastScroll && currentScroll > 120);
-      lastScroll = currentScroll;
+      setHidden(currentScroll > lastScrollRef.current && currentScroll > 120);
+      lastScrollRef.current = currentScroll;
     };
 
     handleScroll();
