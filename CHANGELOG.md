@@ -4,6 +4,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+### Corregido
+- Header: vuelve a quedar fijo (el `overflow-x: hidden` en `html` y `body` anulaba `position: sticky`).
+- Menú móvil: ya no se desplaza con el header; se cierra con Escape, tocando fuera, al navegar y al
+  pasar a escritorio; bloquea el scroll, gestiona el foco, tiene atributos ARIA, ícono de cierre,
+  indicador de ruta activa y entra completo con el teléfono en horizontal.
+- Footer y header: margen lateral y sin desborde horizontal en pantallas angostas.
+
+### Eliminado
+- Componente `DropdownItem` y sus estilos (sin uso).
+
 ### Cambiado
 - Formulario de contacto: el aviso que aparece si el envío demora más de 5 s ahora dice solo
   "Enviando…" (antes avisaba que el servidor se estaba activando).

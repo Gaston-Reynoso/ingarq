@@ -1,149 +1,152 @@
-import { useState, useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import "../../styles/Navbar.css";
 import icon from "../../assets/icon.png";
 
-/* =========================
-   DropdownItem
-========================= */
-const DropdownItem = ({ title, links }) => {
-  const [open, setOpen] = useState(false);
+// Debe coincidir con el breakpoint del menú móvil en Navbar.css.
+const MOBILE_QUERY = "(max-width: 900px)";
 
-  return (
-    <div
-      className="dropdown-wrapper"
-      onMouseEnter={() => window.innerWidth > 900 && setOpen(true)}
-      onMouseLeave={() => window.innerWidth > 900 && setOpen(false)}
-    >
-      <button
-        className={`dropdown-toggle ${open ? "active" : ""}`}
-        onClick={() => setOpen(v => !v)}
-        type="button"
-      >
-        {title}
-        <svg className="dropdown-arrow" viewBox="0 0 24 24">
-          <path d="M7 10l5 5 5-5z" />
-        </svg>
-      </button>
-
-      <div className={`dropdown-menu ${open ? "open" : ""}`}>
-        {links.map(link => (
-          <NavLink
-            key={link.to}
-            to={link.to}
-            className="dropdown-link"
-            onClick={() => setOpen(false)}
-          >
-            {link.label}
-          </NavLink>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-/* =========================
-   Navbar
-   const Navbar = () => { 
-    const [scrolled, setScrolled] = useState(false); 
-    const [openMenu, setOpenMenu] = useState(false); 
-    useEffect(() => { const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-     }, []); 
-     
-     return ( <header className={nav ${scrolled ? "nav--scrolled" : ""}}>
-========================= */
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [lastScroll, setLastScroll] = useState(0);
   const [openMenu, setOpenMenu] = useState(false);
+  const toggleRef = useRef(null);
+  const menuRef = useRef(null);
+
+  // Cierra el menú ante cualquier cambio de ruta, incluidos Atrás y Adelante.
+  // Se ajusta durante el render para no encadenar un efecto.
+  const { key: locationKey } = useLocation();
+  const [lastLocationKey, setLastLocationKey] = useState(locationKey);
+  if (locationKey !== lastLocationKey) {
+    setLastLocationKey(locationKey);
+    setOpenMenu(false);
+    setHidden(false);
+  }
+
+  const closeMenu = () => setOpenMenu(false);
 
   useEffect(() => {
+    let lastScroll = window.scrollY;
+
     const handleScroll = () => {
-      const currentScroll = window.scrollY;
+      // Safari iOS informa valores negativos durante el rebote.
+      const currentScroll = Math.max(window.scrollY, 0);
 
       setScrolled(currentScroll > 20);
-
-      if (currentScroll > lastScroll && currentScroll > 120) {
-        // Bajando
-        setHidden(true);
-      } else {
-        // Subiendo
-        setHidden(false);
-      }
-
-      setLastScroll(currentScroll);
+      setHidden(currentScroll > lastScroll && currentScroll > 120);
+      lastScroll = currentScroll;
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScroll]);
+  }, []);
+
+  // Mientras el menú está abierto: bloqueo de scroll, foco, teclado y resize.
+  useEffect(() => {
+    if (!openMenu) return;
+
+    const root = document.documentElement;
+    const toggle = toggleRef.current;
+    const links = [...menuRef.current.querySelectorAll("a")];
+    const mobile = window.matchMedia(MOBILE_QUERY);
+
+    root.classList.add("menu-open");
+    links[0]?.focus({ preventScroll: true });
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpenMenu(false);
+        toggle.focus();
+        return;
+      }
+
+      // El foco circula entre el botón y los enlaces del menú.
+      if (event.key === "Tab") {
+        const items = [toggle, ...links];
+        const index = items.indexOf(document.activeElement);
+        const step = event.shiftKey ? -1 : 1;
+        const next = index === -1 ? 0 : (index + step + items.length) % items.length;
+        event.preventDefault();
+        items[next].focus();
+      }
+    };
+
+    const handleBreakpoint = (event) => {
+      if (!event.matches) setOpenMenu(false);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    mobile.addEventListener("change", handleBreakpoint);
+
+    return () => {
+      root.classList.remove("menu-open");
+      document.removeEventListener("keydown", handleKeyDown);
+      mobile.removeEventListener("change", handleBreakpoint);
+    };
+  }, [openMenu]);
+
+  const className = [
+    "nav",
+    scrolled && "nav--scrolled",
+    hidden && !openMenu && "nav--hidden",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <header
-      className={`nav 
-        ${scrolled ? "nav--scrolled" : ""} 
-        ${hidden ? "nav--hidden" : ""}`}
-    >
+    // Si el foco entra al header (teclado), debe verse.
+    <header className={className} onFocus={() => setHidden(false)}>
+      {openMenu && (
+        <div className="nav-backdrop" onClick={closeMenu} aria-hidden="true" />
+      )}
+
       <div className="container nav-inner">
 
         {/* ===== Brand ===== */}
-        <Link to="/" className="brand" onClick={() => setOpenMenu(false)}>
+        <Link to="/" className="brand" onClick={closeMenu}>
           <img src={icon} alt="IngArq" className="brand-icon" />
         </Link>
 
-        {/* ===== Links ===== */}
-        <nav className={`nav-links ${openMenu ? "open" : ""}`}>
-          <NavLink to="/" onClick={() => setOpenMenu(false)}>
-            Inicio
-          </NavLink>
-
-          {/*<DropdownItem
-            title="Servicios"
-            links={[
-              { label: "Construcción", to: "/servicios" },
-              { label: "Diseño", to: "/servicios" },
-              { label: "Consultoría", to: "/servicios" },
-            ]}
-          />*/}
-
-           <NavLink to="/servicios" onClick={() => setOpenMenu(false)}>
-            Servicios
-          </NavLink>
-
-          <NavLink to="/sobre" onClick={() => setOpenMenu(false)}>
-            Nosotros
-          </NavLink>
-
-         {/* <DropdownItem
-            title="Proyectos"
-            links={[
-              { label: "Residenciales", to: "/proyectos" },
-              { label: "Comerciales", to: "/proyectos" },
-            ]}
-          />*/ }
-
-          <NavLink
-            to="/contacto"
-            className="cta"
-            onClick={() => setOpenMenu(false)}
-          >
-            Contacto
-          </NavLink>
-        </nav>
-
-        {/* ===== Mobile Toggle ===== */}
+        {/* ===== Mobile Toggle =====
+            Va antes que los enlaces para que el orden de tabulación sea natural. */}
         <button
+          ref={toggleRef}
+          type="button"
           className="nav-toggle"
-          onClick={() => setOpenMenu(v => !v)}
-          aria-label="Toggle menu"
+          onClick={() => setOpenMenu((v) => !v)}
+          aria-expanded={openMenu}
+          aria-controls="menu-principal"
+          aria-label={openMenu ? "Cerrar menú" : "Abrir menú"}
         >
           <span />
           <span />
           <span />
         </button>
+
+        {/* ===== Links ===== */}
+        <nav
+          ref={menuRef}
+          id="menu-principal"
+          aria-label="Principal"
+          className={`nav-links ${openMenu ? "open" : ""}`}
+        >
+          <NavLink to="/" onClick={closeMenu}>
+            Inicio
+          </NavLink>
+
+          <NavLink to="/servicios" onClick={closeMenu}>
+            Servicios
+          </NavLink>
+
+          <NavLink to="/sobre" onClick={closeMenu}>
+            Nosotros
+          </NavLink>
+
+          <NavLink to="/contacto" className="cta" onClick={closeMenu}>
+            Contacto
+          </NavLink>
+        </nav>
       </div>
     </header>
   );

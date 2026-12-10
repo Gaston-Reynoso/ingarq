@@ -11,17 +11,31 @@
   box-sizing: border-box;
 }
 
+/* No usar overflow-x: hidden en html/body: convierte a body en contenedor de
+   scroll y anula el position: sticky del header. Si algo desborda, se corrige
+   en el componente que desborda. */
 html {
   scroll-behavior: smooth;
   width: 100%;
-  overflow-x: hidden;
+}
+
+/* El header fijo no debe tapar anclas ni el elemento enfocado con teclado.
+   No usar scroll-padding-top en html: al enfocar algo del propio header, el
+   navegador desplaza la página. */
+main :is([id], a, button, input, textarea),
+.footer a {
+  scroll-margin-top: var(--nav-height);
+}
+
+/* Bloqueo del scroll mientras el menú móvil está abierto. */
+html.menu-open {
+  overflow: hidden;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   width: 100%;
-  overflow-x: hidden;
 
   background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
   color: var(--text-main);

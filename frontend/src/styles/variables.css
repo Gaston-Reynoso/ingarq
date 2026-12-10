@@ -46,6 +46,7 @@
 
   /* Layout */
   --container-max: 1100px;
+  --nav-height: 106px;
 
   --radius-sm: 8px;
   --radius-md: 12px;
