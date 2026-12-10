@@ -1,7 +1,22 @@
 <!doctype html>
-<html lang="es">
+<!-- data-palette: "a" (definitiva) o "actual" (diseño anterior). Ver src/styles/palettes.css -->
+<html lang="es" data-palette="a" data-mode="light">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Antes de pintar, para que no parpadee: el modo elegido por el visitante
+      // o, si no eligió, el de su dispositivo.
+      (function () {
+        var mode;
+        try {
+          mode = localStorage.getItem("ingarq-mode");
+        } catch (e) {}
+        if (mode !== "light" && mode !== "dark") {
+          mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.mode = mode;
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IngArq — Ingeniería y Arquitectura en Córdoba</title>
     <meta
@@ -10,7 +25,7 @@
     />
     <link rel="canonical" href="https://ingarq.com.ar/" />
     <link rel="icon" type="image/svg+xml" href="/favicon3.svg" />
-    <meta name="theme-color" content="#0f1a22" />
+    <meta name="theme-color" content="#14283f" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />

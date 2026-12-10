@@ -26,6 +26,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Componente `DropdownItem` y sus estilos (sin uso).
 
 ### Cambiado
+- Nueva paleta del sitio ("Ingeniería corporativa": azul profundo y dorado) con modo claro y
+  oscuro, y botón de cambio en el header. En la primera visita se usa la preferencia del dispositivo.
+  El diseño anterior se conserva con `data-palette="actual"` en `frontend/index.html`, también con
+  ambos modos (ver `frontend/src/styles/palettes.css`).
+- Modo claro más contrastado: franja de título en Servicios y Nosotros, fondo gris azulado, tarjetas
+  con borde, sombra y filo dorado, y franjas alternadas en Inicio. Margen lateral en móvil en esas
+  páginas.
+- Corregido el estado hover de "Contacto" en el menú y de "Consultar servicio" (el texto perdía contraste).
 - Colores centralizados como variables `--color-*` en `variables.css`, sin cambios visibles en
   Chromium. Se corrigen las referencias a variables inexistentes; el fondo `#121212` queda fijado
   en lugar de depender del navegador.

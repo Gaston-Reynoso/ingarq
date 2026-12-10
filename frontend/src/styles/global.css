@@ -1,4 +1,5 @@
 @import "./variables.css";
+@import "./palettes.css";
 
 
 
@@ -72,6 +73,13 @@ main {
   width: 100%;
 }
 
+/* Margen lateral en Servicios y Nosotros: el texto quedaba pegado al borde. */
+@media (max-width: 1140px) {
+  .container:has(> .page-banner) {
+    padding-inline: 1rem;
+  }
+}
+
 /* =========================
    TYPOGRAPHY
 ========================= */
@@ -107,7 +115,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-accent);
+  color: var(--color-link-hover);
 }
 
 button {
@@ -184,7 +192,7 @@ button {
   align-items: center;
   justify-content: center;
 
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  background: linear-gradient(90deg, var(--color-fab), var(--color-fab-2));
   box-shadow: 0 8px 20px var(--color-shadow-fab);
   
   

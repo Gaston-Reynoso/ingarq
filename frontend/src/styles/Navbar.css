@@ -9,6 +9,7 @@
     background 0.3s ease,
     box-shadow 0.3s ease;
   z-index: 1000;
+  background: var(--color-header-rest-bg);
 }
 
 .nav--hidden {
@@ -52,13 +53,35 @@
   display: flex;
   gap: 1rem;
   align-items: center;
+  margin-left: auto;
+}
+
+.mode-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 0.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: var(--color-header-link);
+  cursor: pointer;
+}
+
+.mode-toggle:hover {
+  color: var(--color-header-link-hover);
+  background: var(--color-nav-highlight);
 }
 
 .nav-links a {
   padding: 0.45rem 0.8rem;
   border-radius: 10px;
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: var(--color-header-link);
   transition:
     color 0.25s ease,
     background-color 0.25s ease,
@@ -67,19 +90,19 @@
 }
 
 .nav-links a:hover {
-  color: var(--color-text-strong);
+  color: var(--color-header-link-hover);
   background: var(--color-nav-highlight);
 }
 
 /* Ruta activa (NavLink agrega aria-current="page"). */
 .nav-links a[aria-current="page"]:not(.cta) {
-  color: var(--color-accent);
+  color: var(--color-header-accent);
   background: var(--color-nav-highlight);
-  box-shadow: inset 0 -2px 0 var(--color-accent);
+  box-shadow: inset 0 -2px 0 var(--color-header-accent);
 }
 
 .nav-links .cta {
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  background: linear-gradient(135deg, var(--color-header-accent), var(--color-header-accent-2));
   color: var(--color-nav-cta-text);
   font-weight: 700;
   padding: 0.5rem 1rem;
@@ -88,6 +111,8 @@
 }
 
 .nav-links .cta:hover {
+  color: var(--color-nav-cta-text);
+  background: linear-gradient(135deg, var(--color-header-accent), var(--color-header-accent-2));
   transform: translateY(-1px);
   box-shadow: 0 10px 28px var(--color-shadow-button-hover);
 }
@@ -95,12 +120,12 @@
 .nav-links .cta[aria-current="page"] {
   box-shadow:
     0 0 0 2px var(--color-nav-cta-text),
-    0 0 0 4px var(--color-accent);
+    0 0 0 4px var(--color-header-accent);
 }
 
 .nav a:focus-visible,
 .nav button:focus-visible {
-  outline: 2px solid var(--color-text);
+  outline: 2px solid var(--color-header-focus);
   outline-offset: 2px;
 }
 
@@ -114,7 +139,7 @@
   display: block;
   width: 22px;
   height: 2px;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  background: linear-gradient(90deg, var(--color-header-accent), var(--color-header-accent-2));
   /* 2px: en flex los márgenes no colapsan; quedan 6px entre barras. */
   margin: 2px 0;
   border-radius: 3px;
@@ -151,7 +176,14 @@
 
 /* --- VISTA MÓVIL (<= 900px). Mismo valor que MOBILE_QUERY en Navbar.jsx --- */
 @media (max-width: 900px) {
+  /* En móvil el botón de modo va a la izquierda de la hamburguesa. */
+  .mode-toggle {
+    margin-left: auto;
+    margin-right: 0.25rem;
+  }
+
   .nav-toggle {
+    order: 1;
     display: flex;
     flex-direction: column;
     align-items: center;

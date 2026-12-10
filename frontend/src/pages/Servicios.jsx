@@ -103,6 +103,7 @@ const Servicios = () => {
       <div className="container">
 
         <Section
+          banner
           title="Servicios"
           subtitle="Soluciones integrales en ingeniería, arquitectura e infraestructura"
         />

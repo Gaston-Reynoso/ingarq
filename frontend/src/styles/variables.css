@@ -60,6 +60,31 @@
   --color-shadow-fab: rgba(10, 10, 10, 0.45);
   --color-shadow-icon: rgba(0, 0, 0, 0.4);
 
+  /* Por zona. Por defecto repiten los generales; una paleta puede separarlos. */
+  --color-header-rest-bg: transparent;
+  --color-header-link: var(--color-text-muted);
+  --color-header-link-hover: var(--color-text-strong);
+  --color-header-accent: var(--color-accent);
+  --color-header-accent-2: var(--color-accent-2);
+  --color-header-focus: var(--color-text);
+  --color-footer-title: var(--color-text);
+  --color-footer-text: var(--color-text-muted);
+  --color-footer-link-hover: var(--color-accent);
+  --color-link-hover: var(--color-accent);
+  --color-focus: var(--color-accent);
+  --color-button: var(--color-accent);
+  --color-button-2: var(--color-accent-2);
+  --color-on-service-button: var(--color-on-accent);
+  --color-fab: var(--color-accent);
+  --color-fab-2: var(--color-accent-2);
+  --color-hero-title: var(--color-accent);
+  --color-hero-title-2: var(--color-accent-2);
+  --color-hero-text: var(--color-text-muted);
+  --color-hero-action: var(--color-text);
+  --color-hero-button: var(--color-button);
+  --color-hero-button-2: var(--color-button-2);
+  --color-on-hero-button: var(--color-on-button);
+
   /* Layout */
   --container-max: 1100px;
   --nav-height: 106px;

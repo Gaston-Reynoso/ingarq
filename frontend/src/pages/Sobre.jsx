@@ -41,6 +41,7 @@ const Sobre = () => {
 
         {/* INTRO */}
         <Section
+          banner
           title="Sobre IngArq"
           subtitle="Ingeniería y arquitectura al servicio de la construcción"
         />

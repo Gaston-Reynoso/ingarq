@@ -1,6 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import "../../styles/Navbar.css";
+import ModeToggle from "./ModeToggle";
 import icon from "../../assets/icon.png";
 
 // Debe coincidir con el breakpoint del menú móvil en Navbar.css.
@@ -152,6 +153,9 @@ const Navbar = () => {
             Contacto
           </NavLink>
         </nav>
+
+        {/* ===== Modo claro / oscuro ===== */}
+        <ModeToggle />
       </div>
     </header>
   );

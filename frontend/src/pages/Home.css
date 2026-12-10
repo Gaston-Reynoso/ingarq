@@ -35,8 +35,8 @@
 
   background: linear-gradient(
     90deg,
-    var(--color-accent),
-    var(--color-accent-2)
+    var(--color-hero-title),
+    var(--color-hero-title-2)
   );
 
   -webkit-background-clip: text;
@@ -45,7 +45,7 @@
 }
 
 .hero-sub {
-  color: var(--color-text-muted);
+  color: var(--color-hero-text);
   margin-top: 1rem;
   margin-bottom: 1.5rem;
   font-size: 1.05rem;
@@ -96,4 +96,14 @@
   width:24px;
   height:24px;
   stroke: var(--color-on-accent);
+}
+
+/* El hero tiene fondo propio (foto oscurecida): sus botones usan sus propios colores. */
+.hero .ui-button.primary {
+  background: linear-gradient(90deg, var(--color-hero-button), var(--color-hero-button-2));
+  color: var(--color-on-hero-button);
+}
+
+.hero .ui-button.ghost {
+  color: var(--color-hero-action);
 }

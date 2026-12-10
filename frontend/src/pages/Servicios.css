@@ -106,11 +106,11 @@
 
   background:linear-gradient(
     180deg,
-    var(--color-accent),
-    var(--color-accent-2)
+    var(--color-button),
+    var(--color-button-2)
   );
 
-  color: var(--color-on-accent);
+  color: var(--color-on-service-button);
   text-decoration:none;
 
   transition:all .2s ease;
@@ -120,6 +120,7 @@
 /* HOVER BOTON */
 
 .btn-servicio:hover{
+  color: var(--color-on-service-button);
   transform:translateY(-2px);
   box-shadow:0 6px 16px var(--color-shadow-button);
 }

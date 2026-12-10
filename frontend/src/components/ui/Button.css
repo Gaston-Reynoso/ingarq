@@ -11,7 +11,7 @@
 }
 
 .ui-button.primary {
-  background: linear-gradient(90deg,var(--color-accent),var(--color-accent-2));
+  background: linear-gradient(90deg,var(--color-button),var(--color-button-2));
   color: var(--color-on-button);
 }
 
