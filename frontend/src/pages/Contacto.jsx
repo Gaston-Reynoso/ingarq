@@ -159,19 +159,19 @@ const Contacto = () => {
 
   return (
     <section id="contacto" className="contact-section">
-      <h2>Contacto</h2>
+      <h1>Contacto</h1>
       <p className="contact-subtitle">¿Tenés un proyecto en mente? Escribinos 👇</p>
 
       <form className="contact-form" onSubmit={handleSubmit} noValidate aria-busy={status.loading}>
-        <label htmlFor="contact-name" className="sr-only">Nombre</label>
+        <label htmlFor="contact-name" className="field-label">Nombre</label>
         <input type="text" placeholder="Tu nombre" autoComplete="name" required maxLength={100} {...fieldProps("name")} />
         {fieldError("name")}
 
-        <label htmlFor="contact-email" className="sr-only">Email</label>
+        <label htmlFor="contact-email" className="field-label">Email</label>
         <input type="email" placeholder="Tu email" autoComplete="email" required maxLength={254} {...fieldProps("email")} />
         {fieldError("email")}
 
-        <label htmlFor="contact-message" className="sr-only">Mensaje</label>
+        <label htmlFor="contact-message" className="field-label">Mensaje</label>
         <textarea
           placeholder={`Contanos sobre tu proyecto (mín. ${MIN_LENGTH} caracteres)`}
           required

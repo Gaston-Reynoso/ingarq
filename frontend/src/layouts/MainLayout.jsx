@@ -6,6 +6,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import "../styles/PageTransition.css";
 import "../styles/Motion.css";
 import useReveal from "../hooks/useReveal";
+import usePageMeta from "../hooks/usePageMeta";
 
 const MainLayout = () => {
   const { pathname } = useLocation();
@@ -20,6 +21,7 @@ const MainLayout = () => {
   }
 
   useReveal(mainRef, pathname);
+  usePageMeta(pathname);
 
   // Al cambiar de página, el foco pasa al contenido nuevo (teclado y lectores
   // de pantalla); si no, queda en un enlace que puede haberse ocultado.

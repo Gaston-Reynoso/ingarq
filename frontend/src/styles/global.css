@@ -92,6 +92,11 @@ h1 {
   font-size: 3rem;
 }
 
+/* El h1 de página conserva el tamaño que tenía como h2. */
+h1.section-title {
+  font-size: 1.5rem;
+}
+
 .section-title h2 {
   font-size: 1.6rem;
   margin-bottom: 0.4rem;

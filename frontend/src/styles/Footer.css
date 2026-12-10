@@ -19,6 +19,13 @@
   gap: 1rem 1.5rem;
 }
 
+/* Espacio para que el botón flotante de WhatsApp no tape los enlaces. */
+@media (max-width: 1280px) {
+  .footer {
+    padding-bottom: 6rem;
+  }
+}
+
 /* Margen lateral en pantallas más angostas que el contenedor. */
 @media (max-width: 1140px) {
   .footer .footer-inner {

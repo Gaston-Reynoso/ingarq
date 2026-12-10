@@ -307,3 +307,51 @@ html[data-palette="a"][data-mode="light"] .home-cta {
 html[data-palette="a"][data-mode="light"] .home-cta :is(h2, p) {
   color: #ffffff;
 }
+
+/* =========================
+   A · hero con plano técnico (reemplaza la foto externa)
+   El diseño "actual" conserva su fotografía.
+========================= */
+html[data-palette="a"] {
+  --color-plano-mid: #1d3a5c;
+  --color-plano-edge: #14283f;
+  --color-plano-grid: rgba(220, 228, 236, 0.07);
+}
+
+html[data-palette="a"][data-mode="dark"] {
+  --color-plano-mid: #12263f;
+  --color-plano-edge: #081220;
+  --color-plano-grid: rgba(220, 228, 236, 0.05);
+}
+
+html[data-palette="a"] .hero {
+  /* La portada llena la pantalla sin contar el header. */
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));
+  background:
+    url("../assets/hero-plano.svg") center bottom / cover no-repeat,
+    radial-gradient(ellipse 55% 55% at 50% 48%, var(--color-plano-mid) 35%, transparent 100%),
+    linear-gradient(var(--color-plano-grid) 1px, transparent 1px) 0 0 / 100% 32px,
+    linear-gradient(90deg, var(--color-plano-grid) 1px, transparent 1px) 0 0 / 32px 100%,
+    linear-gradient(180deg, var(--color-plano-mid), var(--color-plano-edge));
+}
+
+/* El texto con degradado se recortaba en las letras que bajan (g, q). */
+.hero .hero-title {
+  padding-bottom: 0.12em;
+}
+
+/* Pantallas angostas: dibujo reducido al pie, con lugar reservado para que no
+   se cruce con el texto. */
+@media (max-width: 900px) {
+  html[data-palette="a"] .hero {
+    padding-bottom: 10rem;
+    background-image:
+      url("../assets/hero-plano-movil.svg"),
+      radial-gradient(ellipse 80% 55% at 50% 45%, var(--color-plano-mid) 35%, transparent 100%),
+      linear-gradient(var(--color-plano-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-plano-grid) 1px, transparent 1px),
+      linear-gradient(180deg, var(--color-plano-mid), var(--color-plano-edge));
+    background-size: min(100%, 420px) auto, auto, 100% 32px, 32px 100%, auto;
+  }
+}

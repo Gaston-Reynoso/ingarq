@@ -2,7 +2,8 @@ import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import "../../styles/Navbar.css";
 import ModeToggle from "./ModeToggle";
-import icon from "../../assets/icon.png";
+// Copia reducida de icon.png (el original se conserva en assets).
+import icon from "../../assets/icon-192.png";
 
 // Debe coincidir con el breakpoint del menú móvil en Navbar.css.
 const MOBILE_QUERY = "(max-width: 900px)";

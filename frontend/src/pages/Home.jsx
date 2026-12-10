@@ -12,7 +12,7 @@ import {
 
 const Home = () => {
   return (
-    <main>
+    <>
 
       {/* HERO */}
       <section id="hero" className="hero">
@@ -56,9 +56,9 @@ const Home = () => {
             la industria y el desarrollo inmobiliario.
           </p>
 
-          <Link to="/sobre">
-            <Button variant="ghost">Conocer más</Button>
-          </Link>
+          <Button variant="ghost" as={Link} to="/sobre">
+            Conocer más
+          </Button>
 
         </div>
       </section>
@@ -99,9 +99,9 @@ const Home = () => {
           </div>
 
           <div className="services-cta" data-reveal>
-            <Link to="/servicios">
-              <Button>Ver todos los servicios</Button>
-            </Link>
+            <Button as={Link} to="/servicios">
+              Ver todos los servicios
+            </Button>
           </div>
 
         </div>
@@ -119,14 +119,14 @@ const Home = () => {
             constructiva.
           </p>
 
-          <Link to="/contacto">
-            <Button>Contactanos</Button>
-          </Link>
+          <Button as={Link} to="/contacto">
+            Contactanos
+          </Button>
 
         </div>
       </section>
 
-    </main>
+    </>
   );
 };
 

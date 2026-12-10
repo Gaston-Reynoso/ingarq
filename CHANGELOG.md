@@ -30,6 +30,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
   oscuro, y botón de cambio en el header. En la primera visita se usa la preferencia del dispositivo.
   El diseño anterior se conserva con `data-palette="actual"` en `frontend/index.html`, también con
   ambos modos (ver `frontend/src/styles/palettes.css`).
+- Cada página tiene su título principal, descripción y URL canónica; la página 404 usa el diseño del
+  sitio y pide no ser indexada.
+- Formulario de contacto con etiquetas visibles; el botón de WhatsApp ya no tapa enlaces del pie.
+- El header usa una copia de 14 KB del logo (antes 1,4 MB); el original se conserva.
+- Inicio: la foto externa de la portada se reemplaza por un dibujo propio de plano técnico (con
+  versión para pantallas angostas), la portada ocupa la pantalla sin contar el header y el título ya
+  no recorta las letras. El diseño "actual" conserva la fotografía.
+- Inicio: los cuatro servicios se muestran en 2 × 2 (una columna en teléfonos).
 - Modo claro más contrastado: franja de título en Servicios y Nosotros, fondo gris azulado, tarjetas
   con borde, sombra y filo dorado, y franjas alternadas en Inicio. Margen lateral en móvil en esas
   páginas.
