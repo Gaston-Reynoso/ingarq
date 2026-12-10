@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+### Agregado
+- `sitemap.xml` con las cuatro páginas públicas y `robots.txt` que lo referencia.
+
+### Corregido
+- El HTML inicial ya no declara la portada como canónica de todas las rutas; cada página define la suya.
+
 ## 2026-12-09 — Modernización UI/UX
 
 ### Agregado
