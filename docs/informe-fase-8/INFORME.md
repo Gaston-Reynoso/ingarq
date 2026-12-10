@@ -1,6 +1,6 @@
 # IngArq — Fase 8: modernización visual y experiencia de usuario
 
-Rama: `feature/ui-ux-modernization`. Nada está publicado: no hubo push, merge ni despliegue, y no se
+Rama: `feature/ui-ux-modernization`. Aprobada por el cliente y todavía sin publicar en producción. No se
 tocaron el backend, la infraestructura ni las variables de producción. No se agregaron dependencias.
 
 ## 1. Qué cambió
@@ -67,12 +67,12 @@ Realizadas en el navegador integrado (motor Chromium), con ventanas emuladas.
 | Reducir movimiento (simulado en JavaScript) | No se ocultan elementos para animarlos |
 | `npm run lint`, build de producción y `npm audit` | Sin errores; 0 vulnerabilidades |
 
-El formulario se probó con **respuestas simuladas**: no se envió ningún correo ni se guardó ningún
-registro.
+En esa tabla el formulario se probó con **respuestas simuladas**. Antes de publicar se probó además
+contra el backend y un MongoDB locales (envío válido, honeypot, límite de envíos, validación y
+servidor caído), sin enviar correos ni tocar datos de producción.
 
 **No probado:** Safari (iPhone), Chrome en Android, Firefox, lector de pantalla, desplazamiento
-táctil, la preferencia "reducir movimiento" del sistema en las reglas CSS, y el formulario contra un
-backend local real. Tampoco se midió Lighthouse ni Core Web Vitals.
+táctil ni la preferencia "reducir movimiento" del sistema en las reglas CSS. Tampoco se midió Lighthouse ni Core Web Vitals.
 
 ## 6. Rendimiento (build de producción)
 
@@ -99,17 +99,15 @@ necesita un backend local; **no usar credenciales de producción**.
 
 **Antes de publicar**
 
-- Subir la rama puede generar un despliegue Preview en Cloudflare Pages. Según
-  `docs/DEPLOYMENT.md`, ese entorno apunta al backend de **producción**: no probar ahí el formulario.
+- Subir la rama genera una vista previa en Cloudflare Pages. La API no permite ese origen, así que
+  allí el formulario no envía; sirve para probar el resto en teléfonos.
 - Probar en teléfonos reales.
 
 **A confirmar con el cliente**
 
-- Aprobación de la paleta y de los dos modos.
 - Cuál es el logo oficial (`icon.png`, en uso, o `ingarq renovado.png`). El actual se lee poco sobre
   el azul del header.
-- Aprobación del plano técnico de la portada. Si más adelante hay fotos de obras propias, pueden
-  reemplazarlo.
+- Si más adelante hay fotos de obras propias, pueden reemplazar el plano técnico de la portada.
 
 **Mejoras posibles**
 

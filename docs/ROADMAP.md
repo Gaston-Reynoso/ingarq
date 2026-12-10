@@ -1,6 +1,6 @@
 # Roadmap de IngArq
 
-Actualizado: 08/12/2026.
+Actualizado: 09/12/2026.
 
 ## Reactivación
 
@@ -18,19 +18,17 @@ Actualizado: 08/12/2026.
 Recordatorio: **renovación anual del dominio** con avisos 60 y 15 días antes del vencimiento
 (el incidente de 2026 se originó en un vencimiento).
 
+## Modernización UI/UX (rama `feature/ui-ux-modernization`)
+
+Implementada, aprobada por el cliente y probada en local. Falta publicar: ver la Etapa 6 de
+[DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## Pendiente después de la reactivación
 
 ### P2 — Calidad y rendimiento
 
-- Logo del navbar (`icon.png`, 1,4 MB) → versión optimizada (WebP/SVG, < 30 KB).
 - Favicons SVG de 170–300 KB → favicon liviano + `apple-touch-icon`; eliminar los no usados.
-- Hero: usar la imagen local optimizada en lugar de Unsplash (`hero.jpg` hoy no se usa).
 - Imagen Open Graph (`og:image`) para compartir en redes; `robots.txt` y `sitemap.xml`.
-- HTML anidado inválido: `<main>` dentro de `<main>`, `<a><button>`, `<section>` dentro de `<section>`.
-- Servicios: `<a href="/contacto">` → `<Link>` (evita recargar la página).
-- Navbar: `aria-expanded` y etiqueta en español en el botón de menú; listener de scroll sin
-  re-registrarse en cada evento.
-- Página 404 con diseño y dentro del layout.
 - Cloudflare Turnstile en el formulario si aparece spam pese al rate limit.
 - CSP en `_headers` (requiere inventariar orígenes externos).
 - Reemplazar `ts-node-dev` (sin mantenimiento, 3 vulnerabilidades moderadas solo de desarrollo) por `tsx`.
@@ -41,8 +39,7 @@ Recordatorio: **renovación anual del dominio** con avisos 60 y 15 días antes d
 ### P3 — Optimización futura
 
 - Eliminar código muerto: `services/api.ts` y `contact.service.ts` vacíos, `IconPlaceholder`,
-  `DropdownItem` y bloques comentados.
-- Centralizar el número de WhatsApp (hoy repetido en dos componentes).
+  bloques comentados.
 - Quitar la dependencia directa `mongodb` (Mongoose ya la incluye) y opciones innecesarias del
   `tsconfig` del backend (`jsx`, `declaration`).
 - Reactivar la sección Proyectos con contenido real (hoy usa imágenes de demostración).

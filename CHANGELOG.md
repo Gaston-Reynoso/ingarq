@@ -4,6 +4,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+## 2026-12-09 — Modernización UI/UX
+
 ### Agregado
 - Aparición discreta de títulos y tarjetas al hacer scroll, entrada del hero y elevación de las
   tarjetas de la portada; todo se desactiva con `prefers-reduced-motion`.
@@ -45,6 +47,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Colores centralizados como variables `--color-*` en `variables.css`, sin cambios visibles en
   Chromium. Se corrigen las referencias a variables inexistentes; el fondo `#121212` queda fijado
   en lugar de depender del navegador.
+
+## 2026-12-09 — Ajustes posteriores a la reactivación (PR #2, `26bc7d9`)
+
+### Cambiado
 - Formulario de contacto: el aviso que aparece si el envío demora más de 5 s ahora dice solo
   "Enviando…" (antes avisaba que el servidor se estaba activando).
 
