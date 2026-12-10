@@ -1,6 +1,6 @@
 # IngArq — Fase 8: modernización visual y experiencia de usuario
 
-Rama: `feature/ui-ux-modernization`. Aprobada por el cliente y todavía sin publicar en producción. No se
+Rama: `feature/ui-ux-modernization`. Aprobada por el cliente y publicada en producción el 09/12/2026. No se
 tocaron el backend, la infraestructura ni las variables de producción. No se agregaron dependencias.
 
 ## 1. Qué cambió
@@ -97,11 +97,9 @@ necesita un backend local; **no usar credenciales de producción**.
 
 ## 8. Riesgos y pendientes
 
-**Antes de publicar**
+**Después de publicar**
 
-- Subir la rama genera una vista previa en Cloudflare Pages. La API no permite ese origen, así que
-  allí el formulario no envía; sirve para probar el resto en teléfonos.
-- Probar en teléfonos reales.
+- Probar el formulario en producción (guarda un registro y envía correos).
 
 **A confirmar con el cliente**
 

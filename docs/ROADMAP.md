@@ -18,17 +18,17 @@ Actualizado: 09/12/2026.
 Recordatorio: **renovación anual del dominio** con avisos 60 y 15 días antes del vencimiento
 (el incidente de 2026 se originó en un vencimiento).
 
-## Modernización UI/UX (rama `feature/ui-ux-modernization`)
+## Modernización UI/UX
 
-Implementada, aprobada por el cliente y probada en local. Falta publicar: ver la Etapa 6 de
-[DEPLOYMENT.md](DEPLOYMENT.md).
+✅ Publicada el 09/12/2026 (PR #3, `322c630`). Pendiente: prueba real del formulario (requiere
+autorización) y Core Web Vitals. Ver la Etapa 6 de [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Pendiente después de la reactivación
 
 ### P2 — Calidad y rendimiento
 
 - Favicons SVG de 170–300 KB → favicon liviano + `apple-touch-icon`; eliminar los no usados.
-- Imagen Open Graph (`og:image`) para compartir en redes; `robots.txt` y `sitemap.xml`.
+- Imagen Open Graph (`og:image`) para compartir en redes.
 - Cloudflare Turnstile en el formulario si aparece spam pese al rate limit.
 - CSP en `_headers` (requiere inventariar orígenes externos).
 - Reemplazar `ts-node-dev` (sin mantenimiento, 3 vulnerabilidades moderadas solo de desarrollo) por `tsx`.

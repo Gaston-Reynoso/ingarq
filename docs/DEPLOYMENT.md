@@ -322,7 +322,10 @@ mongodump --uri $env:MONGO_URI --db IngArq --out ".\backup-$(Get-Date -Format yy
 Remove-Item Env:MONGO_URI
 ```
 
-## Etapa 6 — Publicación de la modernización UI/UX (requiere autorización)
+## Etapa 6 — Publicación de la modernización UI/UX
+
+> **Publicada el 09/12/2026** con el PR #3 (merge `322c630`). Deploy de Pages:
+> `6c68611f-7b84-41a5-86f8-e438325ee409`. Rutas, redirecciones, API y CORS verificados.
 
 Rama `feature/ui-ux-modernization` → `master`. Solo cambia el frontend y la documentación: no hay
 dependencias, variables, `_headers` ni código del backend nuevos.
@@ -333,9 +336,9 @@ build de ese commit usando `VITE_BACKEND_URL=https://ingarq-w8tq.onrender.com` (
 
 ### Vista previa
 
-Al subir la rama, Pages genera una vista previa pública. La API no permite ese origen (CORS), así que
-desde ahí **el formulario no envía**: muestra "No pudimos conectar con el servidor". Sirve para probar
-en teléfonos todo lo demás.
+Al subir la rama, Pages genera una vista previa pública (con `noindex`). El entorno *Preview* no tiene
+`VITE_BACKEND_URL` (verificado el 09/12/2026), así que **el formulario no envía**: avisa que no está
+disponible. Sirve para probar en teléfonos todo lo demás.
 
 ### Publicar
 
