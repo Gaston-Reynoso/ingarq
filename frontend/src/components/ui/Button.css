@@ -11,14 +11,14 @@
 }
 
 .ui-button.primary {
-  background: linear-gradient(90deg,var(--primary-1),var(--primary-2));
-  color: white;
+  background: linear-gradient(90deg,var(--color-button),var(--color-button-2));
+  color: var(--color-on-button);
 }
 
 .ui-button.outline {
   background: transparent;
-  border: 1px solid var(--primary-1);
-  color: var(--primary-1);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
 }
 
 .ui-button:hover {

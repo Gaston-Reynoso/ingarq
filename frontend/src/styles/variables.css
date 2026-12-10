@@ -1,51 +1,93 @@
 /* =========================
-   ROOT VARIABLES
+   TOKENS DE DISEÑO
+   Todos los colores del sitio salen de aquí: una paleta nueva solo tiene que
+   redefinir estas variables.
 ========================= */
-
- 
-
-  /* Colors 
-  --bg: #0f1a22;
-  --bg-soft: #16232e;
-  --glass: rgba(255,255,255,0.06);
-
-  --primary-1: #c9a24d;
-  --primary-2: #a88332;
-
-  --text-main: #e6eef8;
-  --text-muted: #9aa4b2;
-
-  --success: #2ecc71;
-  --error: #cc3a3a;
-*/
-  /* Layout 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-
-  --container-max: 1100px;
-
-  color-scheme: dark;
-}*/
-
-
 :root {
-  /* Colors */
-  --bg-main: #0f1a22;
-  --bg-soft: #16232e;
-  --bg-glass: rgba(255,255,255,0.06);
+  /* Fondos */
+  --color-bg: #121212;
+  --color-band: #16232e;
+  --color-footer-bg: transparent;
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-surface-2: rgba(255, 255, 255, 0.02);
+  --color-border: rgba(255, 255, 255, 0.05);
+  --color-border-hover: rgba(255, 255, 255, 0.12);
 
-  --primary-1: #c9a24d;
-  --primary-2: #a88332;
+  /* Texto */
+  --color-text: #e6eef8;
+  --color-text-strong: #ffffff;
+  --color-text-muted: #9aa4b2;
 
-  --text-main: #e6eef8;
-  --text-muted: #9aa4b2;
+  /* Acento */
+  --color-accent: #c9a24d;
+  --color-accent-2: #a88332;
+  --color-on-accent: #111111; /* íconos sobre acento */
+  --color-on-button: #ffffff; /* texto de botones: no cumple AA con este acento */
 
-  --success: #2ecc71;
-  --error: #cc3a3a;
+  /* Header y menú */
+  --color-header-bg: rgba(10, 15, 20, 0.95);
+  --color-header-bg-2: rgba(10, 15, 20, 0.9);
+  --color-menu-bg: rgba(2, 6, 23, 0.98);
+  --color-menu-bg-2: rgba(2, 6, 23, 0.96);
+  --color-nav-highlight: rgba(255, 255, 255, 0.06);
+  --color-nav-cta-text: #0b0f14;
+  --color-backdrop: rgba(0, 0, 0, 0.55);
+
+  /* Portada */
+  --color-hero-overlay: rgba(44, 62, 80, 0.82);
+
+  /* Formulario */
+  --color-input-bg: #f5f5f5;
+  --color-input-text: #111111;
+
+  /* Estados */
+  --color-success: #2ecc71;
+  --color-success-bg: rgba(46, 204, 113, 0.12);
+  --color-error: #cc3a3a;
+  --color-error-text: #9f1f1f; /* sobre --color-error-bg cumple WCAG AA */
+  --color-error-bg: #ffe0e0;
+
+  /* Tooltip */
+  --color-tooltip-bg: #333333;
+  --color-tooltip-text: #ffffff;
+
+  /* Sombras */
+  --color-shadow-card: rgba(2, 6, 23, 0.6);
+  --color-shadow-hover: rgba(0, 0, 0, 0.25);
+  --color-shadow-button: rgba(0, 0, 0, 0.35);
+  --color-shadow-button-hover: rgba(0, 0, 0, 0.45);
+  --color-shadow-header: rgba(0, 0, 0, 0.6);
+  --color-shadow-fab: rgba(10, 10, 10, 0.45);
+  --color-shadow-icon: rgba(0, 0, 0, 0.4);
+
+  /* Por zona. Por defecto repiten los generales; una paleta puede separarlos. */
+  --color-header-rest-bg: transparent;
+  --color-header-link: var(--color-text-muted);
+  --color-header-link-hover: var(--color-text-strong);
+  --color-header-accent: var(--color-accent);
+  --color-header-accent-2: var(--color-accent-2);
+  --color-header-focus: var(--color-text);
+  --color-footer-title: var(--color-text);
+  --color-footer-text: var(--color-text-muted);
+  --color-footer-link-hover: var(--color-accent);
+  --color-link-hover: var(--color-accent);
+  --color-focus: var(--color-accent);
+  --color-button: var(--color-accent);
+  --color-button-2: var(--color-accent-2);
+  --color-on-service-button: var(--color-on-accent);
+  --color-fab: var(--color-accent);
+  --color-fab-2: var(--color-accent-2);
+  --color-hero-title: var(--color-accent);
+  --color-hero-title-2: var(--color-accent-2);
+  --color-hero-text: var(--color-text-muted);
+  --color-hero-action: var(--color-text);
+  --color-hero-button: var(--color-button);
+  --color-hero-button-2: var(--color-button-2);
+  --color-on-hero-button: var(--color-on-button);
 
   /* Layout */
   --container-max: 1100px;
+  --nav-height: 106px;
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -53,10 +95,8 @@
 
   color-scheme: dark;
 
-     /* Typography */
+  /* Typography */
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  
 }

@@ -10,7 +10,7 @@
   padding: 2rem 1.5rem;
 
   background:
-    linear-gradient(rgba(44,62,80,0.82), rgba(44,62,80,0.82)),
+    linear-gradient(var(--color-hero-overlay), var(--color-hero-overlay)),
     url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80");
 
   background-size: cover;
@@ -35,8 +35,8 @@
 
   background: linear-gradient(
     90deg,
-    var(--primary-1),
-    var(--primary-2)
+    var(--color-hero-title),
+    var(--color-hero-title-2)
   );
 
   -webkit-background-clip: text;
@@ -45,7 +45,7 @@
 }
 
 .hero-sub {
-  color: var(--text-muted);
+  color: var(--color-hero-text);
   margin-top: 1rem;
   margin-bottom: 1.5rem;
   font-size: 1.05rem;
@@ -77,8 +77,15 @@
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-  gap: 2rem;
+  /* Cuatro servicios: 2 × 2, para que nunca quede una tarjeta sola. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .services-cta {
@@ -88,12 +95,22 @@
 
 .home-cta {
   text-align: center;
-  background: var(--bg-soft);
+  background: var(--color-band);
   border-radius: var(--radius-lg);
 }
 
 .icon-placeholder svg{
   width:24px;
   height:24px;
-  stroke:#111;
+  stroke: var(--color-on-accent);
+}
+
+/* El hero tiene fondo propio (foto oscurecida): sus botones usan sus propios colores. */
+.hero .ui-button.primary {
+  background: linear-gradient(90deg, var(--color-hero-button), var(--color-hero-button-2));
+  color: var(--color-on-hero-button);
+}
+
+.hero .ui-button.ghost {
+  color: var(--color-hero-action);
 }

@@ -12,7 +12,7 @@ import {
 
 const Home = () => {
   return (
-    <main>
+    <>
 
       {/* HERO */}
       <section id="hero" className="hero">
@@ -45,7 +45,7 @@ const Home = () => {
 
       {/* SOBRE INGARQ */}
       <section className="home-about">
-        <div className="container">
+        <div className="container" data-reveal>
 
           <h2>Un estudio al servicio de la construcción</h2>
 
@@ -56,9 +56,9 @@ const Home = () => {
             la industria y el desarrollo inmobiliario.
           </p>
 
-          <Link to="/sobre">
-            <Button variant="ghost">Conocer más</Button>
-          </Link>
+          <Button variant="ghost" as={Link} to="/sobre">
+            Conocer más
+          </Button>
 
         </div>
       </section>
@@ -68,7 +68,7 @@ const Home = () => {
       <section className="home-services">
         <div className="container">
 
-          <h2>Servicios</h2>
+          <h2 data-reveal>Servicios</h2>
 
           <div className="services-grid">
 
@@ -98,10 +98,10 @@ const Home = () => {
 
           </div>
 
-          <div className="services-cta">
-            <Link to="/servicios">
-              <Button>Ver todos los servicios</Button>
-            </Link>
+          <div className="services-cta" data-reveal>
+            <Button as={Link} to="/servicios">
+              Ver todos los servicios
+            </Button>
           </div>
 
         </div>
@@ -110,7 +110,7 @@ const Home = () => {
 
       {/* CTA FINAL */}
       <section className="home-cta">
-        <div className="container">
+        <div className="container" data-reveal>
 
           <h2>¿Tenés un proyecto en mente?</h2>
 
@@ -119,14 +119,14 @@ const Home = () => {
             constructiva.
           </p>
 
-          <Link to="/contacto">
-            <Button>Contactanos</Button>
-          </Link>
+          <Button as={Link} to="/contacto">
+            Contactanos
+          </Button>
 
         </div>
       </section>
 
-    </main>
+    </>
   );
 };
 

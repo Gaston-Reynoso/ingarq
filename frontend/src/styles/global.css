@@ -1,4 +1,5 @@
 @import "./variables.css";
+@import "./palettes.css";
 
 
 
@@ -11,20 +12,34 @@
   box-sizing: border-box;
 }
 
+/* No usar overflow-x: hidden en html/body: convierte a body en contenedor de
+   scroll y anula el position: sticky del header. Si algo desborda, se corrige
+   en el componente que desborda. */
 html {
   scroll-behavior: smooth;
   width: 100%;
-  overflow-x: hidden;
+}
+
+/* El header fijo no debe tapar anclas ni el elemento enfocado con teclado.
+   No usar scroll-padding-top en html: al enfocar algo del propio header, el
+   navegador desplaza la página. */
+main :is([id], a, button, input, textarea),
+.footer a {
+  scroll-margin-top: var(--nav-height);
+}
+
+/* Bloqueo del scroll mientras el menú móvil está abierto. */
+html.menu-open {
+  overflow: hidden;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   width: 100%;
-  overflow-x: hidden;
 
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
-  color: var(--text-main);
+  background: var(--color-bg);
+  color: var(--color-text);
 
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     Roboto, 'Helvetica Neue', Arial;
@@ -58,6 +73,13 @@ main {
   width: 100%;
 }
 
+/* Margen lateral en Servicios y Nosotros: el texto quedaba pegado al borde. */
+@media (max-width: 1140px) {
+  .container:has(> .page-banner) {
+    padding-inline: 1rem;
+  }
+}
+
 /* =========================
    TYPOGRAPHY
 ========================= */
@@ -70,17 +92,22 @@ h1 {
   font-size: 3rem;
 }
 
+/* El h1 de página conserva el tamaño que tenía como h2. */
+h1.section-title {
+  font-size: 1.5rem;
+}
+
 .section-title h2 {
   font-size: 1.6rem;
   margin-bottom: 0.4rem;
 }
 
 .section-title p {
-  color: var(--text-muted);
+  color: var(--color-text-muted);
 }
 
 .muted {
-  color: var(--text-muted);
+  color: var(--color-text-muted);
   font-size: 0.95rem;
 }
 
@@ -93,7 +120,7 @@ a {
 }
 
 a:hover {
-  color: var(--primary-1);
+  color: var(--color-link-hover);
 }
 
 button {
@@ -150,8 +177,8 @@ button {
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  background: linear-gradient(90deg, var(--primary-1), var(--primary-2));
-  color: #111;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  color: var(--color-on-accent);
 }
 
 /* =========================
@@ -170,15 +197,15 @@ button {
   align-items: center;
   justify-content: center;
 
-  background: linear-gradient(90deg, var(--primary-1), var(--primary-2));
-  box-shadow: 0 8px 20px rgba(10,10,10,0.45);
+  background: linear-gradient(90deg, var(--color-fab), var(--color-fab-2));
+  box-shadow: 0 8px 20px var(--color-shadow-fab);
   
   
   text-decoration: none; 
 }
 
 .whatsapp-fab svg {
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+  filter: drop-shadow(0 2px 4px var(--color-shadow-icon));
 }
 
 /* --- TOOLTIP --- */
@@ -191,8 +218,8 @@ button {
   top: 50%;
   transform: translateY(-50%);
 
-  background-color: #333;
-  color: #fff;
+  background-color: var(--color-tooltip-bg);
+  color: var(--color-tooltip-text);
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 14px;
@@ -220,5 +247,5 @@ button {
 
   border-width: 6px;
   border-style: solid;
-  border-color: transparent transparent transparent #333; 
+  border-color: transparent transparent transparent var(--color-tooltip-bg); 
 }

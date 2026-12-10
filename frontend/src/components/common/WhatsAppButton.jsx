@@ -1,4 +1,5 @@
 import React from 'react'
+import { WHATSAPP_URL } from '../../config/whatsapp'
 
 const WhatsAppButton = () => {
   return (
@@ -8,7 +9,7 @@ const WhatsAppButton = () => {
 className="whatsapp-fab"
 target="_blank"
 rel="noopener noreferrer"
-href={`https://wa.me/5493512723889?text=${encodeURIComponent('Hola! Quiero más info sobre IngArq')}`}
+href={WHATSAPP_URL}
 role="button"  
 aria-label="Contactar por WhatsApp"
 

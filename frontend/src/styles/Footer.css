@@ -1,11 +1,13 @@
 .footer {
   width: 100%;
-  background: var(--bg-dark);
+  background: var(--color-footer-bg);
   padding: 3rem 0;
+  color: var(--color-footer-title);
 }
 
 .footer-inner {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
@@ -13,14 +15,33 @@
 
 .footer-right nav {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+/* Espacio para que el botón flotante de WhatsApp no tape los enlaces. */
+@media (max-width: 1280px) {
+  .footer {
+    padding-bottom: 6rem;
+  }
+}
+
+/* Margen lateral en pantallas más angostas que el contenedor. */
+@media (max-width: 1140px) {
+  .footer .footer-inner {
+    padding-inline: 1.5rem;
+  }
 }
 
 .footer a {
-  color: var(--text-muted);
+  color: var(--color-footer-text);
   text-decoration: none;
 }
 
 .footer a:hover {
-  color: var(--primary-1);
+  color: var(--color-footer-link-hover);
+}
+
+.footer .muted {
+  color: var(--color-footer-text);
 }

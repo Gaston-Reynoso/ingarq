@@ -322,6 +322,55 @@ mongodump --uri $env:MONGO_URI --db IngArq --out ".\backup-$(Get-Date -Format yy
 Remove-Item Env:MONGO_URI
 ```
 
+## Etapa 6 — Publicación de la modernización UI/UX (requiere autorización)
+
+Rama `feature/ui-ux-modernization` → `master`. Solo cambia el frontend y la documentación: no hay
+dependencias, variables, `_headers` ni código del backend nuevos.
+
+**Versión estable de partida:** `26bc7d9`. El bundle publicado (`index-CxoV-7M8.js`) coincide con el
+build de ese commit usando `VITE_BACKEND_URL=https://ingarq-w8tq.onrender.com` (verificado el
+09/12/2026). Deploy de Pages: `06b3f05f-a301-4b8a-8cec-effcda4d8bf1`.
+
+### Vista previa
+
+Al subir la rama, Pages genera una vista previa pública. La API no permite ese origen (CORS), así que
+desde ahí **el formulario no envía**: muestra "No pudimos conectar con el servidor". Sirve para probar
+en teléfonos todo lo demás.
+
+### Publicar
+
+1. Confirmar en Pages y en Render el deploy activo y anotarlo.
+2. Revisar el Pull Request y la vista previa.
+3. Merge con **Create a merge commit**.
+4. Seguir el deploy de producción en Pages. Render no debería redesplegar (nada cambia en
+   `backend/`); confirmarlo en **Events**.
+
+### Verificar
+
+```powershell
+curl.exe -sI https://ingarq.com.ar/servicios
+curl.exe -sI https://www.ingarq.com.ar/
+curl.exe -s https://api.ingarq.com.ar/health
+curl.exe -s https://api.ingarq.com.ar/ready
+```
+
+Luego, en el navegador y en un teléfono: todas las rutas y su recarga, Atrás y Adelante, menú móvil,
+modo claro y oscuro, consola sin errores. La prueba real del formulario necesita autorización aparte.
+
+### Rollback
+
+**Criterios:** el sitio no carga, una ruta queda en blanco, el menú móvil no abre o no cierra, hay
+errores generalizados de JavaScript, el formulario deja de enviar, aparecen errores 5xx o una
+regresión grave de rendimiento o accesibilidad.
+
+1. Pages → **Deployments** → deploy de producción de `26bc7d9` → **Rollback to this deployment**
+   (inmediato, sin rebuild).
+2. Abrir un PR con `git revert -m 1 <commit-de-merge>` para que `master` coincida con lo publicado.
+   Dispara un deploy equivalente a la versión anterior.
+
+El backend no se toca. El frontend anterior y el nuevo usan los mismos endpoints. No se borran
+deploys ni datos.
+
 ## Costos
 
 | Concepto | Hoy | Nota |

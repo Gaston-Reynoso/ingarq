@@ -1,5 +1,6 @@
 import Section from "@/components/ui/Section";
 import ServiceCard from "@/components/ui/ServiceCard";
+import { Link } from "react-router-dom";
 import "./Servicios.css";
 import {
   Building2,
@@ -102,6 +103,7 @@ const Servicios = () => {
       <div className="container">
 
         <Section
+          banner
           title="Servicios"
           subtitle="Soluciones integrales en ingeniería, arquitectura e infraestructura"
         />
@@ -111,7 +113,7 @@ const Servicios = () => {
     const Icon = s.icon;
 
     return (
-      <div key={i} className="servicio">
+      <div key={i} className="servicio" data-reveal>
 
         <div className="icon-placeholder">
           <Icon size={24} />
@@ -125,9 +127,9 @@ const Servicios = () => {
           ))}
         </ul>
 
-        <a href="/contacto" className="btn-servicio">
+        <Link to="/contacto" className="btn-servicio">
           Consultar servicio
-        </a>
+        </Link>
 
       </div>
     );

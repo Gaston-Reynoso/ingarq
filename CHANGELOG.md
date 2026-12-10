@@ -4,6 +4,52 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+## 2026-12-09 — Modernización UI/UX
+
+### Agregado
+- Aparición discreta de títulos y tarjetas al hacer scroll, entrada del hero y elevación de las
+  tarjetas de la portada; todo se desactiva con `prefers-reduced-motion`.
+- Formulario de contacto: indicador de envío, avisos de éxito y error con ícono, enlace a WhatsApp
+  cuando el envío falla, foco en el primer campo inválido y campos de solo lectura mientras se envía.
+  Si se agota el tiempo de espera, avisa que el mensaje pudo haber llegado antes de reenviarlo.
+- Transición de entrada al cambiar de página (CSS, 240 ms; se omite con `prefers-reduced-motion`).
+- Al navegar se empieza arriba y con Atrás y Adelante se recupera la posición anterior.
+- El foco pasa al contenido al cambiar de página.
+
+### Corregido
+- Servicios: "Consultar servicio" ya no recarga todo el sitio.
+- Header: vuelve a quedar fijo (el `overflow-x: hidden` en `html` y `body` anulaba `position: sticky`).
+- Menú móvil: ya no se desplaza con el header; se cierra con Escape, tocando fuera, al navegar y al
+  pasar a escritorio; bloquea el scroll, gestiona el foco, tiene atributos ARIA, ícono de cierre,
+  indicador de ruta activa y entra completo con el teléfono en horizontal.
+- Footer y header: margen lateral y sin desborde horizontal en pantallas angostas.
+
+### Eliminado
+- Componente `DropdownItem` y sus estilos (sin uso).
+
+### Cambiado
+- Nueva paleta del sitio ("Ingeniería corporativa": azul profundo y dorado) con modo claro y
+  oscuro, y botón de cambio en el header. En la primera visita se usa la preferencia del dispositivo.
+  El diseño anterior se conserva con `data-palette="actual"` en `frontend/index.html`, también con
+  ambos modos (ver `frontend/src/styles/palettes.css`).
+- Cada página tiene su título principal, descripción y URL canónica; la página 404 usa el diseño del
+  sitio y pide no ser indexada.
+- Formulario de contacto con etiquetas visibles; el botón de WhatsApp ya no tapa enlaces del pie.
+- El header usa una copia de 14 KB del logo (antes 1,4 MB); el original se conserva.
+- Inicio: la foto externa de la portada se reemplaza por un dibujo propio de plano técnico (con
+  versión para pantallas angostas), la portada ocupa la pantalla sin contar el header y el título ya
+  no recorta las letras. El diseño "actual" conserva la fotografía.
+- Inicio: los cuatro servicios se muestran en 2 × 2 (una columna en teléfonos).
+- Modo claro más contrastado: franja de título en Servicios y Nosotros, fondo gris azulado, tarjetas
+  con borde, sombra y filo dorado, y franjas alternadas en Inicio. Margen lateral en móvil en esas
+  páginas.
+- Corregido el estado hover de "Contacto" en el menú y de "Consultar servicio" (el texto perdía contraste).
+- Colores centralizados como variables `--color-*` en `variables.css`, sin cambios visibles en
+  Chromium. Se corrigen las referencias a variables inexistentes; el fondo `#121212` queda fijado
+  en lugar de depender del navegador.
+
+## 2026-12-09 — Ajustes posteriores a la reactivación (PR #2, `26bc7d9`)
+
 ### Cambiado
 - Formulario de contacto: el aviso que aparece si el envío demora más de 5 s ahora dice solo
   "Enviando…" (antes avisaba que el servidor se estaba activando).

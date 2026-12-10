@@ -41,6 +41,7 @@ const Sobre = () => {
 
         {/* INTRO */}
         <Section
+          banner
           title="Sobre IngArq"
           subtitle="Ingeniería y arquitectura al servicio de la construcción"
         />
@@ -49,7 +50,7 @@ const Sobre = () => {
         <div className="sobre-inner">
 
           {/* TEXTO */}
-          <Card className="sobre-text">
+          <Card className="sobre-text" data-reveal>
 
             <p className="muted">
               IngArq es un estudio especializado en ingeniería, arquitectura
@@ -76,7 +77,7 @@ const Sobre = () => {
           {/* STATS */}
           <div className="column stats">
 
-            <Card className="stat">
+            <Card className="stat" data-reveal>
               <h3>Proyectos</h3>
               <p className="muted">
                 Desarrollo de proyectos residenciales, comerciales,
@@ -84,7 +85,7 @@ const Sobre = () => {
               </p>
             </Card>
 
-            <Card className="stat">
+            <Card className="stat" data-reveal>
               <h3>Experiencia técnica</h3>
               <p className="muted">
                 Profesionales con trayectoria en ingeniería,
@@ -92,7 +93,7 @@ const Sobre = () => {
               </p>
             </Card>
 
-            <Card className="stat">
+            <Card className="stat" data-reveal>
               <h3>Compromiso</h3>
               <p className="muted">
                 Trabajo con responsabilidad, seriedad
@@ -114,7 +115,7 @@ const Sobre = () => {
 
           <div className="areas-grid">
             {areas.map((area, i) => (
-              <Card key={i} className="area">
+              <Card key={i} className="area" data-reveal>
                 {area}
               </Card>
             ))}
@@ -132,7 +133,7 @@ const Sobre = () => {
 
           <div className="proceso-grid">
             {proceso.map((p, i) => (
-              <Card key={i}>
+              <Card key={i} data-reveal>
                 <h3>{p.title}</h3>
                 <p className="muted">{p.desc}</p>
               </Card>
@@ -144,7 +145,7 @@ const Sobre = () => {
         {/* CTA */}
         <div className="cta-sobre">
 
-          <Card className="cta-card">
+          <Card className="cta-card" data-reveal>
 
             <h2>¿Tenés un proyecto en mente?</h2>
 

@@ -1,10 +1,13 @@
 // Antes ignoraba "subtitle": los subtítulos de Servicios y Sobre no se mostraban.
-const Section = ({ id, title, subtitle, children }) => {
+const Section = ({ id, title, subtitle, banner, children }) => {
+  // La franja de título es el encabezado principal de su página.
+  const Heading = banner ? "h1" : "h2";
+
   return (
-    <section id={id}>
+    <section id={id} className={banner ? "page-banner" : undefined}>
       <div className="container">
-        <h2 className="section-title">{title}</h2>
-        {subtitle && <p className="section-subtitle muted">{subtitle}</p>}
+        <Heading className="section-title" data-reveal>{title}</Heading>
+        {subtitle && <p className="section-subtitle muted" data-reveal>{subtitle}</p>}
         {children}
       </div>
     </section>

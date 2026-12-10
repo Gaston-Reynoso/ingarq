@@ -16,7 +16,7 @@ con un **formulario de contacto**. Cada consulta:
 3. genera un aviso por email al estudio (con *Reply-To* al visitante);
 4. envía una confirmación automática al visitante (opcional).
 
-También tiene un botón flotante de WhatsApp.
+También tiene un botón flotante de WhatsApp y un botón para alternar entre modo claro y oscuro.
 
 ## Arquitectura
 
@@ -53,7 +53,7 @@ DNS, HTTPS y redirecciones: Cloudflare · Dominio: NIC Argentina
 ├── frontend/                SPA (carpeta raíz del proyecto en Cloudflare Pages)
 │   ├── public/              favicons y _headers (cabeceras de Pages)
 │   └── src/                 pages, components, layouts, routes, styles
-└── docs/                    AUDIT.md, DEPLOYMENT.md, ROADMAP.md
+└── docs/                    AUDIT.md, DEPLOYMENT.md, DISENO.md, ROADMAP.md
 ```
 
 ## Desarrollo local
@@ -102,6 +102,7 @@ En producción, el backend **no arranca** si falta una variable obligatoria y av
 ## Despliegue y documentación
 
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Cloudflare, Render, Resend y procedimiento de deploy.
+- [docs/DISENO.md](docs/DISENO.md): identidad visual, modos y tokens de color.
 - [docs/AUDIT.md](docs/AUDIT.md): auditoría técnica.
 - [docs/ROADMAP.md](docs/ROADMAP.md): estado y mejoras pendientes.
 - [CHANGELOG.md](CHANGELOG.md): registro de cambios.

@@ -17,9 +17,8 @@ const AppRoutes = () => {
         {/* <Route path="/proyectos" element={<Proyectos />} />*/ }
         <Route path="/sobre" element={<Sobre />} />
         <Route path="/contacto" element={<Contacto />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
-
-      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };

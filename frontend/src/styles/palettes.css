@@ -1,0 +1,357 @@
+/* PALETAS Y MODOS
+   <html data-palette="a | actual" data-mode="light | dark">
+
+   - data-palette se define en index.html. "a" es la paleta definitiva;
+     "actual" (el diseño anterior) queda como respaldo: para volver a ella
+     alcanza con cambiar ese atributo.
+   - data-mode lo fija el visitante con el botón del header (o su dispositivo).
+   - "actual" + "dark" no aparece acá: son los valores base de variables.css.
+
+   Hoy header y footer son oscuros en todos los casos. El logo no se modifica.
+   */
+
+/* =========================
+   A · Ingeniería corporativa (común a ambos modos)
+========================= */
+html[data-palette="a"] {
+  --color-accent: #b89b64;
+  --color-accent-2: #b89b64;
+  --color-on-accent: #14283f;
+  --color-button: #b89b64;
+  --color-button-2: #b89b64;
+  --color-on-button: #14283f;
+  --color-on-service-button: #14283f;
+  --color-fab: #345b7e;
+  --color-fab-2: #345b7e;
+
+  --color-header-rest-bg: #14283f;
+  --color-header-bg: #14283f;
+  --color-header-bg-2: #14283f;
+  --color-menu-bg: #14283f;
+  --color-menu-bg-2: #14283f;
+  --color-header-link: #dce4ec;
+  --color-header-link-hover: #ffffff;
+  --color-header-accent: #b89b64;
+  --color-header-accent-2: #b89b64;
+  --color-header-focus: #ffffff;
+  --color-nav-highlight: rgba(255, 255, 255, 0.08);
+  --color-nav-cta-text: #14283f;
+
+  --color-footer-title: #f5f5f5;
+  --color-footer-text: #dce4ec;
+  --color-footer-link-hover: #b89b64;
+
+  --color-hero-title: #cdb27e;
+  --color-hero-title-2: #cdb27e;
+  --color-hero-text: #f5f5f5;
+  --color-hero-action: #f5f5f5;
+  --color-hero-button: #b89b64;
+  --color-hero-button-2: #b89b64;
+  --color-on-hero-button: #14283f;
+
+  --color-input-bg: #ffffff;
+  --color-input-text: #14283f;
+  --color-input-border: #5f7389;
+
+  --color-error-text: #8c1d18;
+  --color-error-bg: #fbe9e7;
+}
+
+html[data-palette="a"][data-mode="light"] {
+  color-scheme: light;
+
+  --color-card-border: rgba(20, 40, 63, 0.24);
+  --color-card-shadow: rgba(20, 40, 63, 0.09);
+  --color-card-shadow-hover: rgba(20, 40, 63, 0.18);
+
+  --color-bg: #e4e9f0;
+  --color-band: #d3dde8;
+  --color-footer-bg: #14283f;
+  --color-surface: #ffffff;
+  --color-surface-2: #ffffff;
+  --color-border: rgba(20, 40, 63, 0.14);
+  --color-border-hover: rgba(20, 40, 63, 0.35);
+
+  --color-text: #14283f;
+  --color-text-strong: #14283f;
+  --color-text-muted: #345b7e;
+  --color-link-hover: #6b572c;
+  --color-focus: #345b7e;
+  --color-secondary: #14283f;
+
+  --color-hero-overlay: rgba(20, 40, 63, 0.86);
+
+  --color-success: #1b6e3c;
+  --color-success-bg: #e3f2e8;
+  --color-error: #b3261e;
+
+  --color-shadow-card: rgba(0, 0, 0, 0.08);
+  --color-shadow-hover: rgba(0, 0, 0, 0.12);
+  --color-shadow-button: rgba(0, 0, 0, 0.2);
+  --color-shadow-button-hover: rgba(0, 0, 0, 0.3);
+  --color-shadow-header: rgba(0, 0, 0, 0.25);
+  --color-shadow-fab: rgba(0, 0, 0, 0.35);
+}
+
+html[data-palette="a"][data-mode="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0b1727;
+  --color-band: #12243a;
+  --color-footer-bg: #081220;
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-surface-2: rgba(255, 255, 255, 0.03);
+  --color-border: rgba(220, 228, 236, 0.12);
+  --color-border-hover: rgba(220, 228, 236, 0.3);
+
+  --color-text: #eef2f7;
+  --color-text-strong: #ffffff;
+  --color-text-muted: #a9bbcf;
+  --color-link-hover: #d3b97f;
+  --color-focus: #d3b97f;
+  --color-secondary: #dce4ec;
+
+  --color-hero-overlay: rgba(11, 23, 39, 0.86);
+
+  --color-success: #4cd68c;
+  --color-success-bg: rgba(76, 214, 140, 0.12);
+  --color-error: #ff8a80;
+
+  --color-shadow-card: rgba(0, 0, 0, 0.45);
+  --color-shadow-fab: rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   Actual · modo claro
+========================= */
+html[data-palette="actual"][data-mode="light"] {
+  color-scheme: light;
+
+  --color-card-border: rgba(15, 26, 34, 0.24);
+  --color-card-shadow: rgba(15, 26, 34, 0.09);
+  --color-card-shadow-hover: rgba(15, 26, 34, 0.18);
+
+  --color-bg: #f6f5f2;
+  --color-band: #e9e5da;
+  --color-footer-bg: #0f1a22;
+  --color-surface: #ffffff;
+  --color-surface-2: #ffffff;
+  --color-border: rgba(15, 26, 34, 0.14);
+  --color-border-hover: rgba(15, 26, 34, 0.35);
+
+  --color-text: #16232e;
+  --color-text-strong: #16232e;
+  --color-text-muted: #4b5a68;
+  --color-link-hover: #6f5518;
+  --color-focus: #7d6124;
+  --color-secondary: #16232e;
+
+  --color-accent: #c9a24d;
+  --color-accent-2: #a88332;
+  --color-on-accent: #111111;
+  --color-button: #c9a24d;
+  --color-button-2: #a88332;
+  --color-on-button: #111111;
+  --color-on-service-button: #111111;
+  --color-fab: #7d6124;
+  --color-fab-2: #7d6124;
+
+  --color-header-rest-bg: #0f1a22;
+  --color-header-bg: #0f1a22;
+  --color-header-bg-2: #0f1a22;
+  --color-menu-bg: #0f1a22;
+  --color-menu-bg-2: #0f1a22;
+  --color-header-link: #c3ccd8;
+  --color-header-link-hover: #ffffff;
+  --color-header-accent: #c9a24d;
+  --color-header-accent-2: #a88332;
+  --color-header-focus: #ffffff;
+
+  --color-footer-title: #e6eef8;
+  --color-footer-text: #9aa4b2;
+  --color-footer-link-hover: #c9a24d;
+
+  --color-hero-overlay: rgba(15, 26, 34, 0.84);
+  --color-hero-title: #d9b864;
+  --color-hero-title-2: #c9a24d;
+  --color-hero-text: #e6eef8;
+  --color-hero-action: #ffffff;
+  --color-hero-button: #c9a24d;
+  --color-hero-button-2: #a88332;
+  --color-on-hero-button: #111111;
+
+  --color-input-bg: #ffffff;
+  --color-input-text: #16232e;
+  --color-input-border: #6b7682;
+
+  --color-success: #1b6e3c;
+  --color-success-bg: #e3f2e8;
+  --color-error: #b3261e;
+  --color-error-text: #8c1d18;
+  --color-error-bg: #fbe9e7;
+
+  --color-shadow-card: rgba(0, 0, 0, 0.08);
+  --color-shadow-hover: rgba(0, 0, 0, 0.12);
+  --color-shadow-button: rgba(0, 0, 0, 0.2);
+  --color-shadow-button-hover: rgba(0, 0, 0, 0.3);
+  --color-shadow-header: rgba(0, 0, 0, 0.25);
+  --color-shadow-fab: rgba(0, 0, 0, 0.35);
+}
+
+/* =========================
+   Piezas que el diseño actual oscuro no define
+========================= */
+html[data-palette="a"] .ui-button.ghost,
+html[data-mode="light"] .ui-button.ghost {
+  background: transparent;
+  border: 1px solid var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+html[data-palette="a"] .hero .ui-button.ghost,
+html[data-mode="light"] .hero .ui-button.ghost {
+  border-color: var(--color-hero-action);
+  color: var(--color-hero-action);
+}
+
+html[data-palette="a"] .contact-form input,
+html[data-palette="a"] .contact-form textarea,
+html[data-mode="light"] .contact-form input,
+html[data-mode="light"] .contact-form textarea {
+  border: 1px solid var(--color-input-border);
+}
+
+/* =========================
+   Tarjetas en modo claro
+   Sobre fondo claro, el blanco solo no alcanza para separarlas.
+========================= */
+html[data-mode="light"] :is(.ui-card, .servicio, .stat) {
+  border-color: var(--color-card-border);
+  box-shadow:
+    0 1px 3px var(--color-card-shadow),
+    0 8px 22px var(--color-card-shadow);
+}
+
+html[data-mode="light"] :is(.service-card, .servicio, .stat):hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 14px 32px var(--color-card-shadow-hover);
+}
+
+/* =========================
+   A · claro: "azul por capas"
+   Reparte azul y dorado por la página para separar las zonas.
+========================= */
+
+/* Franja de título en las páginas internas (Section con "banner"). */
+html[data-palette="a"][data-mode="light"] .page-banner {
+  margin-top: -1.5rem; /* compensa el padding del contenedor */
+  margin-bottom: 2rem;
+  padding-block: 0.75rem;
+  background: #1d3a5c;
+  box-shadow: 0 0 0 100vmax #1d3a5c;
+  clip-path: inset(0 -100vmax);
+}
+
+html[data-palette="a"][data-mode="light"] .page-banner .section-title {
+  color: #ffffff;
+}
+
+html[data-palette="a"][data-mode="light"] .page-banner .section-subtitle {
+  color: #d9bd85;
+}
+
+/* Filo dorado en las tarjetas. */
+html[data-palette="a"][data-mode="light"] :is(.ui-card, .servicio, .stat) {
+  border-top: 3px solid var(--color-accent);
+}
+
+/* Servicios: ícono y botón en azul. */
+html[data-palette="a"][data-mode="light"] .servicio {
+  --color-button: #14283f;
+  --color-button-2: #14283f;
+  --color-on-service-button: #ffffff;
+}
+
+html[data-palette="a"][data-mode="light"] .servicio .icon-placeholder {
+  background: #14283f;
+}
+
+html[data-palette="a"][data-mode="light"] .servicio .icon-placeholder svg {
+  stroke: #d9bd85;
+}
+
+/* Nosotros: la columna lateral como bloque destacado. */
+html[data-palette="a"][data-mode="light"] .stat {
+  background: #14283f;
+}
+
+html[data-palette="a"][data-mode="light"] .stat h3 {
+  color: #d9bd85;
+}
+
+html[data-palette="a"][data-mode="light"] .stat p {
+  color: #dce4ec;
+}
+
+/* Inicio: franjas alternadas. */
+html[data-palette="a"][data-mode="light"] .home-about {
+  background: #ffffff;
+  box-shadow: 0 0 0 100vmax #ffffff;
+  clip-path: inset(0 -100vmax);
+}
+
+html[data-palette="a"][data-mode="light"] .home-cta {
+  background: #1d3a5c;
+}
+
+html[data-palette="a"][data-mode="light"] .home-cta :is(h2, p) {
+  color: #ffffff;
+}
+
+/* =========================
+   A · hero con plano técnico (reemplaza la foto externa)
+   El diseño "actual" conserva su fotografía.
+========================= */
+html[data-palette="a"] {
+  --color-plano-mid: #1d3a5c;
+  --color-plano-edge: #14283f;
+  --color-plano-grid: rgba(220, 228, 236, 0.07);
+}
+
+html[data-palette="a"][data-mode="dark"] {
+  --color-plano-mid: #12263f;
+  --color-plano-edge: #081220;
+  --color-plano-grid: rgba(220, 228, 236, 0.05);
+}
+
+html[data-palette="a"] .hero {
+  /* La portada llena la pantalla sin contar el header. */
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));
+  background:
+    url("../assets/hero-plano.svg") center bottom / cover no-repeat,
+    radial-gradient(ellipse 55% 55% at 50% 48%, var(--color-plano-mid) 35%, transparent 100%),
+    linear-gradient(var(--color-plano-grid) 1px, transparent 1px) 0 0 / 100% 32px,
+    linear-gradient(90deg, var(--color-plano-grid) 1px, transparent 1px) 0 0 / 32px 100%,
+    linear-gradient(180deg, var(--color-plano-mid), var(--color-plano-edge));
+}
+
+/* El texto con degradado se recortaba en las letras que bajan (g, q). */
+.hero .hero-title {
+  padding-bottom: 0.12em;
+}
+
+/* Pantallas angostas: dibujo reducido al pie, con lugar reservado para que no
+   se cruce con el texto. */
+@media (max-width: 900px) {
+  html[data-palette="a"] .hero {
+    padding-bottom: 10rem;
+    background-image:
+      url("../assets/hero-plano-movil.svg"),
+      radial-gradient(ellipse 80% 55% at 50% 45%, var(--color-plano-mid) 35%, transparent 100%),
+      linear-gradient(var(--color-plano-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-plano-grid) 1px, transparent 1px),
+      linear-gradient(180deg, var(--color-plano-mid), var(--color-plano-edge));
+    background-size: min(100%, 420px) auto, auto, 100% 32px, 32px 100%, auto;
+  }
+}
